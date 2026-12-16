@@ -17,6 +17,9 @@ Text and pictures change by editing a few content files and uploading the result
 Rebuild: `docker compose run --rm --no-deps build`. Upload the contents of the `out` folder to the host (see DEPLOY.md).
 A mistake in the content files stops the build with a message saying which file and field, so nothing broken is published.
 
+## Before going live
+Everything shipped with the site is invented sample material. Work through REPLACE_BEFORE_DELIVERY.md first.
+
 ## Accounts and access (fill in)
 - Domain registrar / DNS: _..._
 - Hosting: _..._

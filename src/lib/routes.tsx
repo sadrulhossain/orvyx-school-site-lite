@@ -34,7 +34,7 @@ export function localeRoute<X extends object = NoParams>(screen: Screen<X>) {
 
 /**
  * Which locale and page a [locale] URL means. In the dev server a one-segment or nested default-locale URL such as
- * /pricing/ or /services/cake/ also matches the [locale] route ("pricing" as a locale), because dynamic routes win over
+ * /staff/ or /clubs/science/ also matches the [locale] route ("staff" as a locale), because dynamic routes win over
  * the catch-all. A first segment that is not a configured locale is therefore the default locale's own path.
  */
 export function resolveLocalePath(params: { locale?: string; slug?: string[] }): { locale: string; slug: string[] } {
@@ -52,7 +52,7 @@ export function pagesRoute() {
       const locale = parent.locale ?? defaultLocale
 
       if (locales.includes(locale)) return listPages(locale).map((page) => ({ slug: page.path }))
-      // Dev only (see resolveLocalePath): /services/cake/ reaches [locale]/[...slug] as locale "services", slug ["cake"].
+      // Dev only (see resolveLocalePath): /clubs/science/ reaches [locale]/[...slug] as locale "clubs", slug ["science"].
       if (process.env.NODE_ENV !== 'development') return []
 
       const nested = listPages(defaultLocale).filter((page) => page.path.length > 1 && page.path[0] === locale).map((page) => ({ slug: page.path.slice(1) }))

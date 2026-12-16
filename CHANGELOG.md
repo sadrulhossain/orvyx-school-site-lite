@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase S7 (not released): output and wording checks, SEO and accessibility tests on every route, Node 24.24.0 and nginx 1.30.9, documents.
 - Phase S6: CC0 placeholder photos with alt text and credits, silhouette avatars, replace-before-delivery list; a fourth sample club.
 - Phase S5: notices, news, clubs, achievements, results, gallery albums, alumni and contact pages; stale New flag check.
 - Phase S4: about, people, academic and admission pages in both languages, and sample PDF downloads.

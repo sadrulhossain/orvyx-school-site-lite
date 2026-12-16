@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - name: Static export (validates the data first)
@@ -64,7 +64,7 @@ jobs:
       - if: ${{ vars.DEPLOY_GITHUB_PAGES == 'true' }}
         uses: actions/setup-node@v4
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - if: ${{ vars.DEPLOY_GITHUB_PAGES == 'true' }}
         run: corepack enable && pnpm install --frozen-lockfile
       - id: pages
@@ -105,7 +105,7 @@ jobs:
       - if: steps.cfg.outputs.on == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - if: steps.cfg.outputs.on == 'true'
         uses: actions/download-artifact@v4
         with:
@@ -133,7 +133,7 @@ jobs:
       - if: steps.cfg.outputs.on == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
       - if: steps.cfg.outputs.on == 'true'
         uses: actions/download-artifact@v4
         with:

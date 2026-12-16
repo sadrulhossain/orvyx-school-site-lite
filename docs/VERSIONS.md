@@ -5,9 +5,9 @@ Dependencies not listed here must not be added (CLAUDE.md rule 2).
 
 | Component | Pin | Floor | Source | Date | Docker Hub |
 |-----------|-----|-------|--------|------|------------|
-| Node.js 24 LTS "Krypton" | 24.22.3 | 24.22.3 | https://nodejs.org/en/blog/vulnerability/november-2026-security-releases | 2026-11-11 | `node:24.22.3-alpine` (recheck the tag exists before building) |
+| Node.js 24 LTS "Krypton" | 24.24.0 | 24.24.0 | https://nodejs.org/dist/index.json (24.24.0 is marked as a security release) | 2026-12-16 | `node:24.24.0-alpine` exists |
 | Next.js | 16.4.6 | 16.4.6 | https://github.com/vercel/next.js/releases/tag/v16.4.6 | 2026-11-12 | n/a |
-| nginx | 1.30.6 | 1.30.6 | https://nginx.org/en/CHANGES-1.30 | 2026-11-11 | `nginx:1.30.6-alpine` exists |
+| nginx | 1.30.9 | 1.30.9 | https://nginx.org/en/CHANGES-1.30 | 2026-12-16 | `nginx:1.30.9-alpine` exists |
 | React / React DOM | 19.3.1 | 19.3.1 | https://www.npmjs.com/package/react/v/19.3.1 | 2026-11-12 | n/a (npm) |
 | pnpm | 12.18.0 | 12.18.0 | https://www.npmjs.com/package/pnpm/v/12.18.0 | 2026-11-12 | n/a (corepack, `packageManager` in package.json) |
 | tailwindcss | 4.3.5 | 4.3.5 | https://www.npmjs.com/package/tailwindcss/v/4.3.5 | 2026-11-12 | n/a (npm) |
@@ -28,7 +28,8 @@ Dependencies not listed here must not be added (CLAUDE.md rule 2).
 
 ## Notes
 - Dropped from the template: PHP, Laravel, Composer, MariaDB, Redis, Mailpit, Vite, TipTap and all PHP packages.
-- Node: 24.22.3 is the patched 24.x line (November 2026 security release). The official image may lag; do not build from an older 24.x as the pin.
+- Node: 24.24.0 is the patched 24.x line (December 2026). The official image may lag; do not build from an older 24.x.
+- Release check (S7, 2026-12-16): `pnpm audit --prod` clean. Newer on npm and kept, since no floor requires them: Next 16.5.2, pnpm 12.29.0, postcss 8.5.35, sharp 0.35.6, @types/react 19.3.4, @playwright/test 1.66.0 (must match its image), @axe-core/playwright 4.14.1, Lighthouse 13.8.0, TypeScript 7 (kept on 5.9.3 on purpose), Trivy 0.77.0.
 - Next.js: 16.4.6 is kept as in the template (bumped from 16.4.5 on 2026-11-12, a recorded user decision, and the floor).
 - sharp and Zod: newest versions on npm at 2026-11-14; floors equal pins and advisories were not checked yet (L7 re-verifies). Zod is installed (L3); sharp is installed (L6, image pipeline).
 - Phase L7 (2026-11-14): `pnpm audit` (production and dev) found nothing; Trivy (HIGH/CRITICAL) on the node and nginx images found 3 libxslt issues in nginx and 6 bundled-npm issues (undici, brace-expansion) in node. docker/nginx/Dockerfile runs `apk upgrade` and docker/node/Dockerfile removes the unused bundled npm; both images now scan clean. Newer patch releases exist for postcss (8.5.33) and @playwright/test (1.65.1, must match the Playwright image); pins stay until a floor requires them. TypeScript stays on 5.9.3 on purpose (7.x is the native compiler without the JS API Next uses).

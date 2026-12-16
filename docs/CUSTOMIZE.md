@@ -15,6 +15,10 @@ readable message if the data is invalid (`pnpm validate`, or the docker build).
 
 A notice stays marked New until you set `new: false`; `pnpm check-notices` lists the ones older than 30 days.
 
+## Hide a section
+In `src/data/sections.js`, set the row's `visible` to `false`. The Home block goes, and for `about`, `messages`, `notices`, `news`,
+`clubs`, `achievements`, `gallery`, `alumni` and `location` (the contact page) its pages and menu links go too.
+
 ## Logo
 The only logo file is `content/brand/logo.png`: square, 512 x 512 pixels, transparent background. To use a school's logo:
 1. Replace `content/brand/logo.png` with theirs, keeping the name. Put a wide logo in the middle of a square transparent
