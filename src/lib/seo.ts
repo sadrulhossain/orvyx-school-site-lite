@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { BRAND, withBase } from './base'
 import { getContent, type Settings } from './content'
 import { defaultLocale, localePath, locales } from './i18n'
 
@@ -36,7 +37,7 @@ interface PageMeta {
 export function pageMetadata({ locale, path, siteName, title, description, image, type = 'website', publishedTime, modifiedTime }: PageMeta): Metadata {
   const { seo } = getContent(locale).settings
   const text = (description?.trim() || seo.description).slice(0, 200) || undefined
-  const picture = image ?? seo.og_image
+  const picture = image ?? withBase(BRAND.share)
 
   return {
     ...(title ? { title } : {}),
@@ -81,8 +82,8 @@ export function schoolJsonLd(settings: Settings, locale: string): Record<string,
     description: settings.tagline,
     url: absolute(localePath(locale)),
     inLanguage: locale,
-    logo: settings.logo ? absolute(settings.logo) : undefined,
-    image: settings.seo.og_image ? absolute(settings.seo.og_image) : undefined,
+    logo: absolute(withBase(BRAND.logo)),
+    image: absolute(withBase(BRAND.share)),
     hasMap: settings.map_url,
     telephone: settings.phone,
     email: settings.email,

@@ -66,15 +66,6 @@ const media = (/** @type {string | null} */ name) => {
   return { url: src, webp: variants, width, height }
 }
 
-/** Plain URL of an image for places that take a string (logo, favicon, social card): the widest generated variant. */
-const widest = (/** @type {string | null} */ name) => {
-  if (!name) return null
-  const { src, variants } = entry(name)
-  const widths = Object.keys(variants).map(Number)
-
-  return widths.length ? /** @type {string} */ (variants[String(Math.max(...widths))]) : src
-}
-
 /** @param {any} row */
 const withImage = (row) => ({ ...row, image: media(row.image) })
 
@@ -87,7 +78,6 @@ export function getContent(locale) {
 
   return {
     ...l,
-    settings: { ...l.settings, logo: widest(l.settings.logo), favicon: widest(l.settings.favicon), seo: { ...l.settings.seo, og_image: widest(l.settings.seo.og_image) } },
     // Visible sections in display order.
     sections: l.sections
       .map((/** @type {any} */ s, /** @type {number} */ i) => ({ id: i + 1, key: s.key, title: s.heading, content: s.text ?? null, image: media(s.image), sort_order: s.order, is_visible: s.visible }))

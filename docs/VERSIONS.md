@@ -22,6 +22,8 @@ Dependencies not listed here must not be added (CLAUDE.md rule 2).
 | Trivy | 0.76.2 | 0.76.2 | https://github.com/aquasecurity/trivy/releases/tag/v0.76.2 | 2026-11-14 | `aquasec/trivy:0.76.2` (tool run on demand, not a dependency) |
 | Lighthouse | 13.6.0 | 13.6.0 | https://www.npmjs.com/package/lighthouse/v/13.6.0 | 2026-11-14 | n/a (npx inside the e2e container; not a dependency) |
 | Zod | 4.6.7 | 4.6.7 | https://www.npmjs.com/package/zod/v/4.6.7 | 2026-11-14 | n/a (npm) |
+| Inter (font files) | 5.3.2 | 5.3.2 | https://www.npmjs.com/package/@fontsource-variable/inter/v/5.3.2 | 2026-12-16 | n/a (files copied to public/fonts, not a dependency) |
+| Noto Sans Bengali (font files) | 5.3.1 | 5.3.1 | https://www.npmjs.com/package/@fontsource-variable/noto-sans-bengali/v/5.3.1 | 2026-12-16 | n/a (files copied to public/fonts, not a dependency) |
 
 ## Notes
 - Dropped from the template: PHP, Laravel, Composer, MariaDB, Redis, Mailpit, Vite, TipTap and all PHP packages.

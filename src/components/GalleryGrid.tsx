@@ -49,7 +49,7 @@ export function GalleryGrid({ items, labels }: { items: GalleryItem[]; labels: {
             {active.caption && <figcaption className="text-ink-muted">{active.caption}</figcaption>}
           </figure>
         )}
-        <button type="button" onClick={() => dialog.current?.close()} className="mt-3 rounded-full bg-brand-600 px-5 py-2 font-semibold text-white hover:bg-brand-700">
+        <button type="button" onClick={() => dialog.current?.close()} className="mt-3 rounded-button bg-brand-600 px-5 py-2 font-semibold text-white hover:bg-brand-700">
           {labels.close}
         </button>
       </dialog>

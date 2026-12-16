@@ -19,12 +19,12 @@ test('language switch goes to the same page in the other language and back', asy
   await page.goto('/about/')
   const heading = await page.getByRole('heading', { level: 1 }).textContent()
 
-  await page.locator('header a[lang="en"]:visible').click()
+  await page.locator('a[lang="en"][hreflang="en"]').click()
   await expect(page).toHaveURL(/\/en\/about\/$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(heading!)
 
-  await page.locator('header a[lang="bn"]:visible').click()
+  await page.locator('a[lang="bn"][hreflang="bn"]').click()
   await expect(page).toHaveURL(/:\/\/[^/]+\/about\/$/)
 })
 
@@ -45,4 +45,41 @@ test('gallery lightbox opens and closes', async ({ page }) => {
   await expect(dialog).toBeVisible()
   await page.getByRole('button', { name: 'বন্ধ করুন' }).click()
   await expect(dialog).toBeHidden()
+})
+
+test('menu opens by keyboard, closes on Escape, and no request leaves the site', async ({ page, baseURL }) => {
+  const outside: string[] = []
+  page.on('request', (request) => {
+    if (new URL(request.url()).host !== new URL(baseURL!).host) outside.push(request.url())
+  })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+
+  const menu = page.getByRole('navigation', { name: 'প্রধান মেনু' })
+  await expect(menu.locator('details')).toHaveCount(6)
+  const first = menu.locator('details').first()
+  await first.locator('summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(first).toHaveAttribute('open', '')
+  await page.keyboard.press('Tab')
+  await expect(first.getByRole('link').first()).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(first).not.toHaveAttribute('open')
+  await expect(first.locator('summary')).toBeFocused()
+  expect(outside).toEqual([])
+})
+
+test('mobile menu works by touch and the page does not scroll sideways', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, viewport: { width: 360, height: 740 }, hasTouch: true })
+  const page = await context.newPage()
+  for (const url of ['/', '/en/']) {
+    await page.goto(url)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(360)
+  }
+  await page.goto('/')
+  await page.getByRole('button', { name: 'মেনু' }).tap()
+  const group = page.locator('#mobile-menu details').first()
+  await group.locator('summary').tap()
+  await expect(group.getByRole('link').first()).toBeVisible()
+  await context.close()
 })
