@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test'
 
-// Smoke tests against the nginx preview of ./out (no screenshots).
+// Smoke tests against the nginx preview of ./out (no screenshots). Bangla is served at the root, English under /en/.
+const notFoundBn = 'পাতাটি পাওয়া যায়নি'
 
 test('home loads with a heading, navigation and a visible hero image', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'প্রধান মেনু' })).toBeVisible()
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
   await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached()
 
@@ -17,27 +18,24 @@ test('home loads with a heading, navigation and a visible hero image', async ({ 
 test('language switch goes to the same page in the other language and back', async ({ page }) => {
   await page.goto('/about/')
   const heading = await page.getByRole('heading', { level: 1 }).textContent()
-  const link = page.getByRole('list', { name: 'Language' }).getByRole('link').last()
-  const lang = await link.getAttribute('lang')
-  test.skip(!lang, 'only one locale is enabled')
 
-  await link.click()
-  await expect(page).toHaveURL(new RegExp(`/${lang}/about/$`))
-  await expect(page.locator('html')).toHaveAttribute('lang', lang!)
+  await page.locator('header a[lang="en"]:visible').click()
+  await expect(page).toHaveURL(/\/en\/about\/$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(heading!)
 
-  await page.getByRole('list', { name: /./ }).getByRole('link').first().click()
-  await expect(page).toHaveURL(/\/about\/$/)
+  await page.locator('header a[lang="bn"]:visible').click()
+  await expect(page).toHaveURL(/:\/\/[^/]+\/about\/$/)
 })
 
 test('404 in both languages', async ({ page }) => {
   const missing = await page.goto('/missing-page/')
   expect(missing?.status()).toBe(404)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(notFoundBn)
 
-  const second = await page.goto('/bn/missing-page/')
+  const second = await page.goto('/en/missing-page/')
   expect(second?.status()).toBe(404)
-  await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Page not found')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
 })
 
 test('gallery lightbox opens and closes', async ({ page }) => {
@@ -45,13 +43,6 @@ test('gallery lightbox opens and closes', async ({ page }) => {
   await page.locator('#gallery button').first().click()
   const dialog = page.locator('dialog')
   await expect(dialog).toBeVisible()
-  await page.getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('button', { name: 'বন্ধ করুন' }).click()
   await expect(dialog).toBeHidden()
-})
-
-test('faq answers open and close', async ({ page }) => {
-  await page.goto('/faq/')
-  const first = page.locator('details').first()
-  await first.locator('summary').click()
-  await expect(first).toHaveAttribute('open', '')
 })

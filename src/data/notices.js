@@ -1,0 +1,9 @@
+// Sample notices. `new` shows the New badge and is set by hand (a static site cannot work it out from the date).
+// `pdf` is an id from downloads.js. Notices may name staff, never students.
+export default [
+  { slug: 'admission-open', date: '2026-12-10', category: 'admission', new: true, title: 'ভর্তি কার্যক্রম শুরু', title_2nd: 'Admission is open', text: 'আগামী শিক্ষাবর্ষের ভর্তি ফরম বিদ্যালয়ের অফিসে ও ওয়েবসাইটে পাওয়া যাচ্ছে।', text_2nd: 'Admission forms for the coming school year are available at the school office and on this website.', pdf: 'admission-form' },
+  { slug: 'annual-exam-routine', date: '2026-12-01', category: 'exam', new: true, title: 'বার্ষিক পরীক্ষার সময়সূচি', title_2nd: 'Annual examination schedule', text: 'বার্ষিক পরীক্ষার সময়সূচি প্রকাশিত হয়েছে। শিক্ষার্থীরা নির্ধারিত সময়ের ১৫ মিনিট আগে উপস্থিত হবে।', text_2nd: 'The annual examination schedule is published. Students should arrive 15 minutes early.', pdf: null },
+  { slug: 'winter-holiday', date: '2026-11-25', category: 'general', new: false, title: 'শীতকালীন ছুটি', title_2nd: 'Winter holiday', text: 'শীতকালীন ছুটিতে বিদ্যালয় বন্ধ থাকবে। অফিস নির্ধারিত সময়ে খোলা থাকবে।', text_2nd: 'Classes are closed for the winter holiday. The office keeps its usual hours.', pdf: null },
+  { slug: 'parents-meeting', date: '2026-11-15', category: 'academic', new: false, title: 'অভিভাবক সভা', title_2nd: 'Parents meeting', text: 'অগ্রগতি প্রতিবেদন নিয়ে আলোচনার জন্য অভিভাবক সভা অনুষ্ঠিত হবে।', text_2nd: 'A parents meeting will be held to discuss progress reports.', pdf: null },
+  { slug: 'library-hours', date: '2026-11-02', category: 'general', new: false, title: 'গ্রন্থাগারের নতুন সময়', title_2nd: 'New library hours', text: 'গ্রন্থাগার রবি থেকে বৃহস্পতিবার বিকাল ৪টা পর্যন্ত খোলা থাকবে।', text_2nd: 'The library is open until 4 pm, Sunday to Thursday.', pdf: null },
+]

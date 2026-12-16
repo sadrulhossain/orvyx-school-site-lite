@@ -1,16 +1,13 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { HoursList } from '../components/HoursList'
 import { JsonLd } from '../components/JsonLd'
-import { Img } from '../components/Img'
-import { PricingPlans } from '../components/PricingPlans'
 import { SectionBlock, SectionRenderer } from '../components/sections'
 import { contactMethods, mapHref } from './contact'
 import { getContent, SECTION_PAGES } from './content'
-import { fill, getMessages, localePath } from './i18n'
-import { localBusinessJsonLd, pageMetadata } from './seo'
+import { fill, getMessages } from './i18n'
+import { pageMetadata, schoolJsonLd } from './seo'
 
 /**
  * One page, independent of where it is mounted. The default locale mounts it at the root (app/(default)), the second
@@ -33,7 +30,7 @@ export const home: Screen = {
 
     return (
       <>
-        <JsonLd data={localBusinessJsonLd(settings, locale)} />
+        <JsonLd data={schoolJsonLd(settings, locale)} />
         <SectionRenderer sections={sections} locale={locale} settings={settings} messages={getMessages(locale)} />
       </>
     )
@@ -75,7 +72,7 @@ export function sectionScreen(main: string, extra: string[] = []): Screen {
   }
 }
 
-/** Privacy and terms: text lives in messages/*.json (`legal.<kind>`), with the business name and email filled in from settings. */
+/** Privacy and terms: text lives in messages/*.json (`legal.<kind>`), with the school name and email filled in from settings. */
 export function legalScreen(kind: 'privacy' | 'terms'): Screen {
   return {
     metadata: (locale) => pageMetadata({ locale, path: `/${kind}`, siteName: getContent(locale).settings.site_name, title: getMessages(locale).pages[kind] }),
@@ -154,46 +151,6 @@ export const contact: Screen = {
   },
 }
 
-/** Service detail at /services/<slug>/. */
-export const serviceDetail: Screen<{ slug: string }> = {
-  metadata: (locale, { slug }) => {
-    const content = getContent(locale)
-    const service = content.services.find((s) => s.slug === slug)
-    if (!service) notFound()
-
-    return pageMetadata({ locale, path: `/services/${service.slug}`, siteName: content.settings.site_name, title: service.title, description: service.description, image: service.image?.url })
-  },
-  Page: ({ locale, extra: { slug } }) => {
-    const { services, sections, pricing } = getContent(locale)
-    const service = services.find((s) => s.slug === slug)
-    if (!service) notFound()
-    const messages = getMessages(locale)
-    // Pricing shows only while the pricing section is visible.
-    const plans = sections.some((s) => s.key === 'pricing') ? pricing.filter((p) => p.service === service.slug) : []
-
-    return (
-      <article className="mx-auto max-w-4xl px-4 py-14">
-        <Link prefetch={false} href={localePath(locale, '/services')} className="text-brand-700 hover:underline">
-          <span aria-hidden="true">←</span> {messages.pages.back}
-        </Link>
-        <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight">{service.title}</h1>
-        <div className={`mt-8 grid items-start gap-8 ${service.image ? 'md:grid-cols-2' : ''}`}>
-          {service.image && <Img image={service.image} alt={service.title} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full rounded-lg object-cover" />}
-          {service.description && <p className="text-lg whitespace-pre-line text-ink-muted">{service.description}</p>}
-        </div>
-        {plans.length > 0 && (
-          <section aria-labelledby="service-pricing" className="mt-14">
-            <h2 id="service-pricing" className="mb-6 text-2xl font-bold tracking-tight">
-              {messages.pages.pricing}
-            </h2>
-            <PricingPlans plans={plans} messages={messages} />
-          </section>
-        )}
-      </article>
-    )
-  },
-}
-
 export interface PageEntry {
   /** URL segments below the locale root: ['about'], ['services', 'daily-bread']. */
   path: string[]
@@ -206,17 +163,14 @@ export interface PageEntry {
  * (hidden sections generate nothing). Privacy and terms are always there. Both [...slug] routes build from this list.
  */
 export function listPages(locale: string): PageEntry[] {
-  const { sections, services } = getContent(locale)
+  const { sections } = getContent(locale)
   const visible = (key: string) => sections.some((s) => s.key === key)
   const pages: PageEntry[] = []
 
-  for (const key of Object.keys(SECTION_PAGES)) {
+  for (const key of ['about', 'gallery']) {
     if (visible(key)) pages.push({ path: [key], screen: sectionScreen(key), extra: {} })
   }
-  if (visible('services')) {
-    for (const service of services) pages.push({ path: ['services', service.slug], screen: serviceDetail, extra: { slug: service.slug } })
-  }
-  if (visible('contact')) pages.push({ path: ['contact'], screen: contact, extra: {} })
+  if (visible('location')) pages.push({ path: ['contact'], screen: contact, extra: {} })
   pages.push({ path: ['privacy'], screen: legalScreen('privacy'), extra: {} }, { path: ['terms'], screen: legalScreen('terms'), extra: {} })
 
   return pages

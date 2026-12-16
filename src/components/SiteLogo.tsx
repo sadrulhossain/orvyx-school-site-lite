@@ -1,5 +1,5 @@
 
-/** The built-in mark; replace it (and public/icon.svg) with the client logo. */
+/** The built-in mark; replace it (and public/icon.svg) with the school's logo. */
 export function DefaultMark({ className = 'size-9' }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>

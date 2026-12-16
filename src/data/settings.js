@@ -1,38 +1,48 @@
-// Business settings. `x_2nd` is the second-language text; leave it out (or empty) to show the default text.
+// School settings. All values are invented sample data.
+// `x` is the text in `default_language` (Bangla); `x_2nd` is the other language. An empty `x_2nd` shows `x`.
 // Images are file names in content/images (processed by scripts/images.js); null shows none.
 export default {
-  site_name: 'Riverside Bakery',
-  site_name_2nd: 'রিভারসাইড বেকারি',
-  tagline: 'Fresh bread, cakes and coffee, baked daily',
-  tagline_2nd: 'প্রতিদিন তাজা রুটি, কেক আর কফি',
+  // The language served at the root. It is also the language of every `x` field: change both together.
+  default_language: 'bn',
+  site_name: 'গ্রিনফিল্ড মডেল স্কুল', // sample
+  site_name_2nd: 'Greenfield Model School',
+  tagline: 'চরিত্র গঠনে শিক্ষা',
+  tagline_2nd: 'Learning with character',
   logo: null,
   favicon: null,
+  established: 2005, // sample
+  school_code: '000000', // sample
+  // Office hours. The school week runs Sunday to Thursday.
   hours: {
-    mon: { open: '07:00', close: '18:00', closed: false },
-    tue: { open: '07:00', close: '18:00', closed: false },
-    wed: { open: '07:00', close: '18:00', closed: false },
-    thu: { open: '07:00', close: '18:00', closed: false },
-    fri: { open: '07:00', close: '20:00', closed: false },
-    sat: { open: '08:00', close: '20:00', closed: false },
-    sun: { open: null, close: null, closed: true },
+    sun: { open: '08:00', close: '15:00', closed: false },
+    mon: { open: '08:00', close: '15:00', closed: false },
+    tue: { open: '08:00', close: '15:00', closed: false },
+    wed: { open: '08:00', close: '15:00', closed: false },
+    thu: { open: '08:00', close: '15:00', closed: false },
+    fri: { open: null, close: null, closed: true },
+    sat: { open: null, close: null, closed: true },
   },
-  address: '24 River Road\nGreenfield 1207',
-  address_2nd: '২৪ রিভার রোড\nগ্রিনফিল্ড ১২০৭',
-  phone: '+880 1700 000000',
-  whatsapp: '8801700000000',
-  email: 'hello@riversidebakery.example',
+  address: 'স্যাম্পল রোড, স্যাম্পল সিটি', // sample
+  address_2nd: 'Sample Road, Sample City',
+  phone: '01XXX-XXXXXX', // sample
+  whatsapp: '8801000000000', // sample, not an assigned number
+  email: 'info@school.example',
   social_links: {
-    facebook: 'https://www.facebook.com/riversidebakery.example',
-    instagram: 'https://www.instagram.com/riversidebakery.example',
+    facebook: 'https://school.example/facebook',
+    youtube: 'https://school.example/youtube',
   },
-  map_url: 'https://www.google.com/maps/search/?api=1&query=24+River+Road+Greenfield',
+  map_url: null,
   seo: {
-    title: 'Riverside Bakery | Fresh bread and cakes in Greenfield',
-    title_2nd: 'রিভারসাইড বেকারি | গ্রিনফিল্ডে তাজা রুটি ও কেক',
-    description: 'A family bakery in Greenfield. Fresh bread every morning, custom cakes, catering and coffee.',
-    description_2nd: 'গ্রিনফিল্ডের একটি পারিবারিক বেকারি। প্রতিদিন সকালে তাজা রুটি, অর্ডারে কেক, ক্যাটারিং আর কফি।',
+    title: 'গ্রিনফিল্ড মডেল স্কুল | চরিত্র গঠনে শিক্ষা',
+    title_2nd: 'Greenfield Model School | Learning with character',
+    description: 'গ্রিনফিল্ড মডেল স্কুলের নোটিশ, ভর্তি তথ্য, পাঠক্রম ও স্কুল জীবনের খবর। এটি একটি নমুনা ওয়েবসাইট।',
+    description_2nd: 'Notices, admission information, academics and school life at Greenfield Model School. This is a sample website.',
     og_image: 'og-default.jpg',
   },
   // Which contact methods the Contact page and footer show.
   contact: { call: true, whatsapp: true, email: true, hours: true, map: true },
+  // Which quick action buttons the home page shows.
+  quick_actions: { notices: true, results: true, admission: true, admission_form: true, contact: true },
+  // The "Powered by Orvyx Technologies" line in the footer.
+  credit: true,
 }

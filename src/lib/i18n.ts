@@ -1,13 +1,14 @@
 import en from '../messages/en.json'
-import second from '../messages/second.json'
+import bn from '../messages/bn.json'
 
 /**
- * Locales come from env at build time (LOCALE_DEFAULT, LOCALE_SUPPORTED). The default locale has no URL prefix;
+ * The default language is set in src/data/settings.js, the list of languages by LOCALE_SUPPORTED at build time. The default locale has no URL prefix;
  * the second one (first supported code that is not the default) lives at /<code>/. Only two languages are modelled.
  */
-const supported = (process.env.LOCALE_SUPPORTED ?? 'en').split(',').map((s) => s.trim()).filter(Boolean)
+const supported = (process.env.LOCALE_SUPPORTED ?? 'bn,en').split(',').map((s) => s.trim()).filter(Boolean)
 
-export const defaultLocale = process.env.LOCALE_DEFAULT ?? 'en'
+// LOCALE_DEFAULT is set by next.config.mjs from settings.default_language.
+export const defaultLocale = process.env.LOCALE_DEFAULT ?? 'bn'
 export const secondLocale = supported.find((code) => code !== defaultLocale)
 export const locales = secondLocale ? [defaultLocale, secondLocale] : [defaultLocale]
 
@@ -27,12 +28,9 @@ function withFallback<T>(base: T, override: unknown): T {
   return override as T
 }
 
-/**
- * messages/en.json belongs to the default locale, messages/second.json to the second. A key missing or empty in
- * second.json shows the default text instead of nothing.
- */
+/** messages/<code>.json per language. A key missing or empty in bn.json shows the English text instead of nothing. */
 export function getMessages(locale: string): Messages {
-  return locale === secondLocale ? withFallback(en, second) : en
+  return locale === 'bn' ? withFallback(en, bn) : en
 }
 
 /** Replaces {site}, {email} ... in a message. */

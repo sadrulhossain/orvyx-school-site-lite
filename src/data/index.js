@@ -3,16 +3,24 @@
 import { secondLocale } from '../lib/i18n'
 import manifest from '../generated/images.json'
 import { parseContent } from './schema.js'
-import faqs from './faqs.js'
+import about from './about.js'
+import academics from './academics.js'
+import achievements from './achievements.js'
+import admission from './admission.js'
+import alumni from './alumni.js'
+import clubs from './clubs.js'
+import downloads from './downloads.js'
 import gallery from './gallery.js'
+import navigation from './navigation.js'
+import news from './news.js'
+import notices from './notices.js'
+import people from './people.js'
+import results from './results.js'
 import sections from './sections.js'
-import pricing from './pricing.js'
-import services from './services.js'
 import settings from './settings.js'
-import team from './team.js'
-import testimonials from './testimonials.js'
+import slides from './slides.js'
 
-const data = parseContent({ settings, sections, services, pricing, faqs, testimonials, team, gallery })
+const data = parseContent({ settings, sections, navigation, slides, notices, news, people, about, clubs, achievements, academics, results, gallery, alumni, admission, downloads })
 
 /**
  * Picks `x_2nd` over `x` for the second locale when it is non-empty; otherwise the default text stays. `_2nd` keys are dropped.
@@ -67,39 +75,30 @@ const widest = (/** @type {string | null} */ name) => {
   return widths.length ? /** @type {string} */ (variants[String(Math.max(...widths))]) : src
 }
 
+/** @param {any} row */
+const withImage = (row) => ({ ...row, image: media(row.image) })
+
 /**
  * @param {string} locale
  * @returns {import('../lib/content').Content}
  */
 export function getContent(locale) {
-  const l = localize(data, locale === secondLocale)
+  const l = /** @type {any} */ (localize(data, locale === secondLocale))
 
   return {
-    settings: {
-      site_name: l.settings.site_name,
-      tagline: l.settings.tagline ?? null,
-      logo: widest(l.settings.logo),
-      favicon: widest(l.settings.favicon),
-      address: l.settings.address ?? null,
-      phone: l.settings.phone,
-      whatsapp: l.settings.whatsapp,
-      email: l.settings.email,
-      hours: l.settings.hours,
-      social_links: l.settings.social_links,
-      map_url: l.settings.map_url,
-      seo: { title: l.settings.seo.title, description: l.settings.seo.description, og_image: widest(l.settings.seo.og_image) },
-      contact: l.settings.contact,
-    },
+    ...l,
+    settings: { ...l.settings, logo: widest(l.settings.logo), favicon: widest(l.settings.favicon), seo: { ...l.settings.seo, og_image: widest(l.settings.seo.og_image) } },
     // Visible sections in display order.
     sections: l.sections
-      .map((s, i) => ({ id: i + 1, key: s.key, title: s.heading, content: s.text ?? null, image: media(s.image), sort_order: s.order, is_visible: s.visible }))
-      .filter((s) => s.is_visible)
-      .sort((a, b) => a.sort_order - b.sort_order),
-    services: l.services.map((s, i) => ({ id: i + 1, slug: s.slug, title: s.title, description: s.description ?? null, image: media(s.image) })),
-    pricing: l.pricing.map((p, i) => ({ id: i + 1, service: p.service, title: p.title, price: p.price, unit: p.unit ?? null, description: p.description ?? null, features: p.features.map((f) => f.text), featured: p.featured })),
-    testimonials: l.testimonials.map((t, i) => ({ id: i + 1, author_name: t.author_name, author_role: t.author_role ?? null, quote: t.quote, image: media(t.image) })),
-    team: l.team.map((m, i) => ({ id: i + 1, name: m.name, role: m.role, bio: m.bio ?? null, image: media(m.image) })),
-    gallery: l.gallery.map((g, i) => ({ id: i + 1, title: g.title ?? null, caption: g.caption ?? null, image: media(g.image) })),
-    faqs: l.faqs.map((f, i) => ({ id: i + 1, question: f.question, answer: f.answer })),
+      .map((/** @type {any} */ s, /** @type {number} */ i) => ({ id: i + 1, key: s.key, title: s.heading, content: s.text ?? null, image: media(s.image), sort_order: s.order, is_visible: s.visible }))
+      .filter((/** @type {any} */ s) => s.is_visible)
+      .sort((/** @type {any} */ a, /** @type {any} */ b) => a.sort_order - b.sort_order),
+    slides: l.slides.map(withImage),
+    news: l.news.map(withImage),
+    clubs: l.clubs.map(withImage),
+    gallery: {
+      albums: l.gallery.albums.map((/** @type {any} */ a) => ({ ...a, photos: a.photos.map(withImage) })),
+      videos: l.gallery.videos.map((/** @type {any} */ v) => ({ ...v, poster: media(v.poster) })),
+    },
   }
 }

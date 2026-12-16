@@ -9,17 +9,17 @@ export interface NavItem {
 }
 
 /**
- * Menu entries for the header and footer: one per visible section (hero is the page top). The label is the short
+ * Menu entries for the header and footer: one per visible section that has a page. The label is the short
  * `nav.labels` text of the section, since section titles are headings and can be long; the title is the fallback.
  */
 export function navItems(locale: string, sections: Section[], messages: Messages, { contact = false } = {}): NavItem[] {
   const labels = messages.nav.labels as Record<string, string>
 
   return sections
-    .filter((s) => s.key !== 'hero' && (contact || s.key !== 'contact'))
+    .filter((s) => SECTION_PAGES[s.key] && (contact || s.key !== 'location'))
     .map((s) => ({
       key: s.key,
       label: labels[s.key] ?? s.title,
-      href: s.key === 'contact' ? localePath(locale, '/contact') : SECTION_PAGES[s.key] ? localePath(locale, SECTION_PAGES[s.key]!) : `${localePath(locale)}#${s.key}`,
+      href: localePath(locale, SECTION_PAGES[s.key]!),
     }))
 }

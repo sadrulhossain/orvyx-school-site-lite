@@ -1,12 +1,17 @@
-// Home page sections: shown when `visible`, in ascending `order`. A hidden section has no block and no page.
+// Home page sections: shown when `visible`, in ascending `order`. A hidden section has no block, menu entry or page.
+const row = (key, order, heading, heading_2nd, text = null, text_2nd = null, image = null) => ({ key, visible: true, order, heading, heading_2nd, text, text_2nd, image })
+
 export default [
-  { key: 'hero', visible: true, order: 10, heading: 'Fresh from our oven, every morning', heading_2nd: 'প্রতি সকালে আমাদের ওভেন থেকে তাজা', text: 'Bread, pastries and cakes baked in Greenfield since 2012.', text_2nd: '২০১২ সাল থেকে গ্রিনফিল্ডে তৈরি রুটি, পেস্ট্রি আর কেক।', image: 'hero.jpg' },
-  { key: 'about', visible: true, order: 20, heading: 'About us', heading_2nd: 'আমাদের কথা', text: 'We are a family bakery. Our dough rests overnight, our butter is local and nothing leaves the shop that we would not serve at home.', text_2nd: 'আমরা একটি পারিবারিক বেকারি। আমাদের ডো সারা রাত বিশ্রাম নেয়, মাখন স্থানীয়, আর যা আমরা নিজের বাড়িতে পরিবেশন করব না তা দোকান থেকে বের হয় না।', image: 'about.jpg' },
-  { key: 'services', visible: true, order: 30, heading: 'What we bake', heading_2nd: 'আমরা যা বানাই', text: 'From a morning loaf to a wedding cake.', text_2nd: 'সকালের রুটি থেকে বিয়ের কেক পর্যন্ত।', image: null },
-  { key: 'pricing', visible: true, order: 35, heading: 'Pricing', heading_2nd: 'মূল্য তালিকা', text: 'Clear prices for everything we bake.', text_2nd: 'আমরা যা বানাই তার স্পষ্ট দাম।', image: null },
-  { key: 'testimonials', visible: true, order: 40, heading: 'Kind words', heading_2nd: 'ভালো কথা', text: null, image: null },
-  { key: 'gallery', visible: true, order: 50, heading: 'From the bakery', heading_2nd: 'বেকারি থেকে', text: null, image: null },
-  { key: 'faq', visible: true, order: 60, heading: 'Questions', heading_2nd: 'প্রশ্নোত্তর', text: null, image: null },
-  { key: 'team', visible: false, order: 70, heading: 'Our bakers', heading_2nd: 'আমাদের বেকাররা', text: null, image: null },
-  { key: 'contact', visible: true, order: 80, heading: 'Visit or call us', heading_2nd: 'আসুন বা ফোন করুন', text: 'Order a cake, ask about catering, or just say hello.', text_2nd: 'কেকের অর্ডার দিন, ক্যাটারিং সম্পর্কে জানুন, বা শুধু হ্যালো বলুন।', image: null },
+  row('hero', 10, 'গ্রিনফিল্ড মডেল স্কুলে স্বাগতম', 'Welcome to Greenfield Model School', 'জ্ঞান, শৃঙ্খলা ও চরিত্র গঠনের পথে একসাথে।', 'Growing together in knowledge, discipline and character.', 'placeholder-1.jpg'),
+  row('quickActions', 20, 'দ্রুত লিংক', 'Quick links'),
+  row('notices', 30, 'নোটিশ বোর্ড', 'Notice board'),
+  row('messages', 40, 'নেতৃত্বের বাণী', 'Messages from leadership'),
+  row('about', 50, 'আমাদের বিদ্যালয়', 'About our school', 'আমরা প্রতিটি শিক্ষার্থীর মেধা ও মানবিক গুণের বিকাশে কাজ করি।', 'We work to develop the ability and character of every student.', 'placeholder-2.jpg'),
+  row('news', 60, 'সংবাদ ও অনুষ্ঠান', 'News and events'),
+  row('clubs', 70, 'ক্লাবসমূহ', 'Clubs'),
+  row('achievements', 80, 'অর্জন', 'Achievements'),
+  row('gallery', 90, 'ছবিঘর', 'Gallery'),
+  row('alumni', 100, 'প্রাক্তন শিক্ষার্থী', 'Alumni'),
+  row('tiles', 110, 'এক নজরে', 'At a glance'),
+  row('location', 120, 'আমাদের ঠিকানা', 'Find us', 'অফিস সময়ে ফোন করুন বা সরাসরি আসুন।', 'Call or visit us during office hours.'),
 ]

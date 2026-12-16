@@ -8,10 +8,10 @@ test('sitemap lists every page in both locales with hreflang alternates', async 
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => pathOf(m[1]!))
 
   expect(locs).toContain('/')
-  expect(locs).toContain('/bn/')
+  expect(locs).toContain('/en/')
   expect(locs).toContain('/about/')
-  expect(locs).toContain('/bn/services/daily-bread/')
-  expect(xml).toContain('hreflang="bn"')
+  expect(locs).toContain('/en/gallery/')
+  expect(xml).toContain('hreflang="en"')
   expect(new Set(locs).size).toBe(locs.length)
 })
 
@@ -21,26 +21,26 @@ test('robots.txt points at the sitemap', async ({ request }) => {
   expect(body).toMatch(/Sitemap: .*\/sitemap\.xml/)
 })
 
-test('home: canonical, hreflang, LocalBusiness JSON-LD', async ({ request }) => {
+test('home: canonical, hreflang, School JSON-LD', async ({ request }) => {
   const html = await (await request.get('/')).text()
-  expect(html).toContain('<html lang="en"')
+  expect(html).toContain('<html lang="bn"')
   expect(html).toMatch(/rel="canonical" href="[^"]+\/"/)
   for (const code of ['en', 'bn', 'x-default']) expect(html).toMatch(new RegExp(`hrefLang="${code}"`, 'i'))
   const ld = html.match(/application\/ld\+json">([^<]+)</)?.[1]
-  expect(JSON.parse(ld!)['@type']).toBe('LocalBusiness')
+  expect(JSON.parse(ld!)['@type']).toBe('School')
 })
 
 test('second locale: lang, canonical and a switcher link to the same page', async ({ request }) => {
-  const second = await (await request.get('/bn/about/')).text()
-  expect(second).toContain('<html lang="bn"')
-  expect(pathOf(second.match(/rel="canonical" href="([^"]+)"/)![1]!)).toBe('/bn/about/')
+  const second = await (await request.get('/en/about/')).text()
+  expect(second).toContain('<html lang="en"')
+  expect(pathOf(second.match(/rel="canonical" href="([^"]+)"/)![1]!)).toBe('/en/about/')
 
   const first = await (await request.get('/about/')).text()
-  expect(first).toMatch(/href="\/bn\/about\/"[^>]*lang="bn"|lang="bn"[^>]*href="\/bn\/about\/"/)
+  expect(first).toMatch(/href="\/en\/about\/"[^>]*lang="en"|lang="en"[^>]*href="\/en\/about\/"/)
 })
 
 test('unknown pages answer 404 with the 404 page', async ({ request }) => {
-  for (const url of ['/nope/', '/bn/nope/', '/team/']) {
+  for (const url of ['/nope/', '/en/nope/', '/faculty/']) {
     const response = await request.get(url)
     expect(response.status(), url).toBe(404)
     expect(await response.text()).toContain('404')

@@ -5,7 +5,6 @@ import { contactMethods } from '../../lib/contact'
 import { localePath, type Messages } from '../../lib/i18n'
 import { GalleryGrid } from '../GalleryGrid'
 import { Img } from '../Img'
-import { PricingPlans } from '../PricingPlans'
 
 interface Ctx {
   locale: string
@@ -18,13 +17,10 @@ interface Ctx {
 type SectionView = (props: { section: Section } & Ctx) => ReactNode | Promise<ReactNode>
 
 const wrap = 'mx-auto w-[92%] max-w-7xl py-12 sm:py-16 lg:py-20'
-const card = 'relative rounded-lg border border-line bg-surface p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift'
 const btnPrimary = 'inline-flex items-center justify-center rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift'
 
 const heroPrimary = 'inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 font-semibold text-brand-800 shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-50'
 const heroGhost = 'inline-flex items-center justify-center rounded-full border-2 border-white/70 px-7 py-3.5 font-semibold text-white transition hover:bg-white/15'
-
-const initial = (name: string) => name.trim().charAt(0).toUpperCase()
 
 function Arrow() {
   return (
@@ -82,7 +78,7 @@ const Hero: SectionView = ({ section, locale, messages }) => {
         </h1>
         {section.content && <p className="max-w-xl text-lg whitespace-pre-line text-white/90 sm:text-xl max-md:mx-auto">{section.content}</p>}
         <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row md:justify-start">
-          {keys.includes('contact') && (
+          {keys.includes('location') && (
             <Link prefetch={false} href={localePath(locale, '/contact')} className={heroPrimary}>
               {messages.sections.heroContact}
               <Arrow />
@@ -124,118 +120,12 @@ const About: SectionView = ({ section, page }) => {
   )
 }
 
-const Services: SectionView = async ({ section, locale, messages, page }) => {
-  const items = getContent(locale).services
-
-  return (
-    <Frame section={section} page={page}>
-      {items.length === 0 ? (
-        <p className="text-center text-ink-muted">{messages.sections.empty}</p>
-      ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((s, i) => (
-            <li key={s.id} className={`${card} group flex flex-col`}>
-              {s.image ? (
-                <Img image={s.image} sizes="48px" className="mb-5 size-12 rounded-md object-cover shadow-soft" />
-              ) : (
-                <span aria-hidden="true" className="mb-5 flex size-12 items-center justify-center rounded-md bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-bold text-white shadow-soft">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              )}
-              <h3 className="text-xl font-bold tracking-tight">
-                <Link prefetch={false} href={localePath(locale, `/services/${s.slug}`)} className="after:absolute after:inset-0 hover:text-brand-700">
-                  {s.title}
-                </Link>
-              </h3>
-              {s.description && <p className="mt-2 line-clamp-4 whitespace-pre-line text-ink-muted">{s.description}</p>}
-              <span aria-hidden="true" className="mt-auto pt-5 text-sm font-semibold text-brand-700">
-                {messages.sections.readMore}
-                <Arrow />
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Frame>
-  )
-}
-
-/** Home: heading, intro and a button to the pricing page. The page itself lists the plans service by service. */
-const Pricing: SectionView = async ({ section, locale, messages, page }) => {
-  const { pricing, services } = getContent(locale)
-  const groups = services.map((s) => ({ service: s, plans: pricing.filter((p) => p.service === s.slug) })).filter((g) => g.plans.length > 0)
-
-  return (
-    <Frame section={section} page={page} tint>
-      {page ? (
-        groups.length === 0 ? (
-          <p className="text-center text-ink-muted">{messages.sections.empty}</p>
-        ) : (
-          <div className="space-y-14">
-            {groups.map(({ service, plans }) => (
-              <div key={service.slug}>
-                <h2 className="mb-6 text-2xl font-bold tracking-tight">
-                  <Link prefetch={false} href={localePath(locale, `/services/${service.slug}`)} className="hover:text-brand-700">
-                    {service.title}
-                  </Link>
-                </h2>
-                <PricingPlans plans={plans} messages={messages} />
-              </div>
-            ))}
-          </div>
-        )
-      ) : (
-        <p className="text-center">
-          <Link prefetch={false} href={localePath(locale, '/pricing')} className={btnPrimary}>
-            {messages.sections.seePricing}
-            <Arrow />
-          </Link>
-        </p>
-      )}
-    </Frame>
-  )
-}
-
-const Testimonials: SectionView = async ({ section, locale, messages, page }) => {
-  const items = getContent(locale).testimonials
-
-  return (
-    <Frame section={section} page={page} dark>
-      {items.length === 0 ? (
-        <p className="text-center text-white/70">{messages.sections.empty}</p>
-      ) : (
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((t) => (
-            <li key={t.id} className="rounded-lg border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/10">
-              <figure className="flex h-full flex-col gap-5">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-9 text-accent-400" fill="currentColor">
-                  <path d="M9.4 5C5.3 6.6 3 9.7 3 14v5h7v-6H6.6c.1-2.4 1.4-4 3.4-5zm9 0c-4.1 1.6-6.4 4.7-6.4 9v5h7v-6h-3.4c.1-2.4 1.4-4 3.4-5z" />
-                </svg>
-                <blockquote className="text-lg leading-relaxed text-white/90">{t.quote}</blockquote>
-                <figcaption className="mt-auto flex items-center gap-3">
-                  {t.image ? (
-                    <Img image={t.image} sizes="48px" className="size-12 rounded-full object-cover ring-2 ring-white/30" />
-                  ) : (
-                    <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 font-bold text-white">
-                      {initial(t.author_name)}
-                    </span>
-                  )}
-                  <span>
-                    <strong className="block text-white">{t.author_name}</strong>
-                    {t.author_role && <span className="text-sm text-white/65">{t.author_role}</span>}
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Frame>
-  )
-}
-
 const Gallery: SectionView = async ({ section, locale, messages, page }) => {
-  const items = getContent(locale).gallery
+  // All albums in one grid; Home shows the first eight. Album pages arrive in phase S5.
+  const all = getContent(locale)
+    .gallery.albums.flatMap((album) => album.photos)
+    .map((photo, i) => ({ id: i + 1, title: null, ...photo }))
+  const items = page ? all : all.slice(0, 8)
 
   return (
     <Frame section={section} page={page} tint>
@@ -243,61 +133,6 @@ const Gallery: SectionView = async ({ section, locale, messages, page }) => {
         <p className="text-center text-ink-muted">{messages.sections.empty}</p>
       ) : (
         <GalleryGrid items={items} labels={messages.sections} />
-      )}
-    </Frame>
-  )
-}
-
-const Faqs: SectionView = async ({ section, locale, messages, page }) => {
-  const items = getContent(locale).faqs
-
-  return (
-    <Frame section={section} page={page}>
-      {items.length === 0 ? (
-        <p className="text-center text-ink-muted">{messages.sections.empty}</p>
-      ) : (
-        <div className="mx-auto max-w-3xl space-y-3">
-          {items.map((f) => (
-            <details key={f.id} className="group rounded-md border border-line bg-surface shadow-soft open:border-brand-300 open:shadow-lift">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
-                {f.question}
-                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xl leading-none text-brand-700 transition-transform duration-200 group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="px-5 pb-5 whitespace-pre-line text-ink-muted">{f.answer}</p>
-            </details>
-          ))}
-        </div>
-      )}
-    </Frame>
-  )
-}
-
-const Team: SectionView = async ({ section, locale, messages, page }) => {
-  const items = getContent(locale).team
-
-  return (
-    <Frame section={section} page={page} tint>
-      {items.length === 0 ? (
-        <p className="text-center text-ink-muted">{messages.sections.empty}</p>
-      ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((m) => (
-            <li key={m.id} className={`${card} text-center`}>
-              {m.image ? (
-                <Img image={m.image} sizes="(min-width: 1024px) 25vw, 50vw" className="mx-auto mb-4 size-28 rounded-full object-cover ring-4 ring-brand-100" />
-              ) : (
-                <span aria-hidden="true" className="mx-auto mb-4 flex size-28 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-4xl font-bold text-white ring-4 ring-brand-100">
-                  {initial(m.name)}
-                </span>
-              )}
-              <h3 className="text-lg font-bold">{m.name}</h3>
-              <p className="font-medium text-brand-700">{m.role}</p>
-              {m.bio && <p className="mt-2 text-sm whitespace-pre-line text-ink-muted">{m.bio}</p>}
-            </li>
-          ))}
-        </ul>
       )}
     </Frame>
   )
@@ -346,13 +181,8 @@ const Generic: SectionView = ({ section, page }) => (
 const views: Record<string, SectionView> = {
   hero: Hero,
   about: About,
-  services: Services,
-  pricing: Pricing,
-  testimonials: Testimonials,
   gallery: Gallery,
-  faq: Faqs,
-  team: Team,
-  contact: Contact,
+  location: Contact,
 }
 
 /**
