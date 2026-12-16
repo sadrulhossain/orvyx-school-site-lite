@@ -6,6 +6,11 @@ export default {
   mission_2nd: 'To build knowledge, skill and values in every student.',
   vision: 'এমন একটি বিদ্যালয়, যেখানে শেখা আনন্দের।',
   vision_2nd: 'A school where learning is a joy.',
+  // Approvals and recognition. Invented sample entries: replace with the school's real ones.
+  recognition: [
+    { title: 'পাঠদানের অনুমতি (নমুনা)', title_2nd: 'Permission to teach (sample)', text: 'প্রাক-প্রাথমিক থেকে অষ্টম শ্রেণি পর্যন্ত পাঠদানের অনুমতি।', text_2nd: 'Permission to teach from pre-primary to class eight.', year: 2006 },
+    { title: 'মাধ্যমিক স্তরের স্বীকৃতি (নমুনা)', title_2nd: 'Secondary level recognition (sample)', text: 'নবম ও দশম শ্রেণির একাডেমিক স্বীকৃতি।', text_2nd: 'Academic recognition for classes nine and ten.', year: 2011 },
+  ],
   figures: [
     { label: 'প্রতিষ্ঠার সাল', label_2nd: 'Established', value: 2005 },
     { label: 'শিক্ষক', label_2nd: 'Teachers', value: 36 },

@@ -8,12 +8,12 @@ Tick a phase only when it is finished and committed.
 | [x] | S1 | School content model, dummy data, navigation | SS1 |
 | [x] | S2 | Theme, header, footer, dummy logo and brand script | SS2 |
 | [x] | S3 | Home page | SS2 |
-| [ ] | S4 | About, people, academic, admission and downloads | SS3 |
+| [x] | S4 | About, people, academic, admission and downloads | SS3 |
 | [ ] | S5 | Notices, news, clubs, achievements, results, gallery, alumni, contact | SS3 |
 | [ ] | S6 | Placeholder images and credits | SS4 |
 | [ ] | S7 | SEO, quality gates, release documents, tag | SS4 |
 
 ## Open checks
-- Lighthouse performance 53-83 after S3 (floor 95), measured under Docker on this machine; SEO 100. Cause not yet investigated.
+- Lighthouse performance 52-74 after S4 (floor 95), measured under Docker on this machine; SEO 100. Cause not yet investigated.
 - Image scan (2026-12-16): nginx 1.30.6 has HIGH/CRITICAL findings fixed in 1.30.7; the node image needs the Alpine
   OpenSSL and BusyBox updates. Pins in docs/VERSIONS.md are unchanged.

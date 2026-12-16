@@ -2,6 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { HoursList } from '../components/HoursList'
+import { AboutPage, GoverningBodyPage, RecognitionPage } from '../components/pages/about'
+import { AcademicPage, CalendarPage, LevelPage, RoutinesPage, SyllabusPage } from '../components/pages/academic'
+import { AdmissionPage } from '../components/pages/admission'
+import { DirectoryPage, messageAuthors, MessagePage, MessagesPage } from '../components/pages/people'
 import { JsonLd } from '../components/JsonLd'
 import { SectionBlock, SectionRenderer } from '../components/sections'
 import { contactMethods, mapHref } from './contact'
@@ -151,6 +155,17 @@ export const contact: Screen = {
   },
 }
 
+/** An inner page: its title (also the metadata title), an optional description and its body. */
+function inner(path: string, title: (locale: string) => string, body: (locale: string) => ReactElement, description?: (locale: string) => string): Screen {
+  return {
+    metadata: (locale) => pageMetadata({ locale, path, siteName: getContent(locale).settings.site_name, title: title(locale), description: description?.(locale) }),
+    Page: ({ locale }) => body(locale),
+  }
+}
+
+type PageTitle = keyof ReturnType<typeof getMessages>['pages']
+const titled = (key: PageTitle) => (locale: string) => getMessages(locale).pages[key]
+
 export interface PageEntry {
   /** URL segments below the locale root: ['about'], ['services', 'daily-bread']. */
   path: string[]
@@ -167,9 +182,32 @@ export function listPages(locale: string): PageEntry[] {
   const visible = (key: string) => sections.some((s) => s.key === key)
   const pages: PageEntry[] = []
 
-  for (const key of ['about', 'gallery']) {
-    if (visible(key)) pages.push({ path: [key], screen: sectionScreen(key), extra: {} })
+  const add = (path: string, screen: Screen) => pages.push({ path: path.split('/'), screen, extra: {} })
+
+  if (visible('about')) {
+    add('about', inner('/about', titled('about'), (l) => <AboutPage locale={l} />, (l) => getContent(l).about.mission))
+    add('about/governing-body', inner('/about/governing-body', titled('governingBody'), (l) => <GoverningBodyPage locale={l} />))
+    add('about/recognition', inner('/about/recognition', titled('recognition'), (l) => <RecognitionPage locale={l} />))
   }
+  if (visible('messages')) {
+    add('messages', inner('/messages', titled('messages'), (l) => <MessagesPage locale={l} />))
+    for (const { slug } of messageAuthors(locale)) {
+      const find = (l: string) => messageAuthors(l).find((p) => p.slug === slug)!
+      add(`messages/${slug}`, inner(`/messages/${slug}`, (l) => find(l).name, (l) => <MessagePage locale={l} slug={slug} />, (l) => find(l).short ?? ''))
+    }
+  }
+  add('faculty', inner('/faculty', titled('faculty'), (l) => <DirectoryPage locale={l} role="faculty" />))
+  add('staff', inner('/staff', titled('staff'), (l) => <DirectoryPage locale={l} role="staff" />))
+  add('academic', inner('/academic', titled('academic'), (l) => <AcademicPage locale={l} />))
+  add('academic/routines', inner('/academic/routines', titled('routines'), (l) => <RoutinesPage locale={l} />))
+  for (const { slug } of getContent(locale).academics.levels) {
+    const find = (l: string) => getContent(l).academics.levels.find((x) => x.slug === slug)!
+    add(`academic/${slug}`, inner(`/academic/${slug}`, (l) => find(l).title, (l) => <LevelPage locale={l} slug={slug} />, (l) => find(l).summary))
+  }
+  add('calendar', inner('/calendar', titled('calendar'), (l) => <CalendarPage locale={l} />))
+  add('syllabus', inner('/syllabus', titled('syllabus'), (l) => <SyllabusPage locale={l} />))
+  add('admission', inner('/admission', titled('admission'), (l) => <AdmissionPage locale={l} />, (l) => getMessages(l).pages.admissionIntro))
+  if (visible('gallery')) add('gallery', sectionScreen('gallery'))
   if (visible('location')) pages.push({ path: ['contact'], screen: contact, extra: {} })
   pages.push({ path: ['privacy'], screen: legalScreen('privacy'), extra: {} }, { path: ['terms'], screen: legalScreen('terms'), extra: {} })
 

@@ -46,44 +46,36 @@ const QuickActions: SectionView = ({ section, locale }) => {
   )
 }
 
-/** On Home: a snippet with the logo and four key figures. On /about/: the heading and text (the full page is phase S4). */
-const About: SectionView = ({ section, locale, messages, page }) => {
-  const Heading = page ? 'h1' : 'h2'
+/** A snippet with the logo and four key figures; /about/ has the full page. */
+const About: SectionView = ({ section, locale, messages }) => {
   const { figures } = getContent(locale).about
-  const picture = section.image && <Img image={section.image} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-video w-full rounded-lg object-cover" />
 
   return (
     <section id={section.key} aria-labelledby="about-title" className="scroll-mt-24">
-      <div className={`${wrap} grid items-center gap-10 ${section.image || !page ? 'md:grid-cols-2' : ''}`}>
+      <div className={`${wrap} grid items-center gap-10 md:grid-cols-2`}>
         <div className="space-y-4">
           {/* eslint-disable-next-line @next/next/no-img-element -- next/image cannot be used in a static export. */}
-          {!page && <img src={withBase(BRAND.logo)} width={96} height={96} alt="" loading="lazy" className="size-20" />}
-          <Heading id="about-title" className="font-display text-3xl font-bold text-balance sm:text-4xl">
+          <img src={withBase(BRAND.logo)} width={96} height={96} alt="" loading="lazy" className="size-20" />
+          <h2 id="about-title" className="font-display text-3xl font-bold text-balance sm:text-4xl">
             {section.title}
-          </Heading>
+          </h2>
           {section.content && <p className="text-lg whitespace-pre-line text-ink-muted">{section.content}</p>}
-          {!page && (
-            <Link prefetch={false} href={localePath(locale, '/about')} className="inline-block font-semibold text-brand-700 hover:underline">
-              {messages.home.aboutMore}
-              <Arrow />
-            </Link>
-          )}
+          <Link prefetch={false} href={localePath(locale, '/about')} className="inline-block font-semibold text-brand-700 hover:underline">
+            {messages.home.aboutMore}
+            <Arrow />
+          </Link>
         </div>
-        {page ? (
-          picture
-        ) : (
-          <div className="space-y-4">
-            {picture}
-            <dl className="grid grid-cols-2 gap-3">
-              {figures.slice(0, 4).map((f) => (
-                <div key={f.label} className={`${card} flex flex-col-reverse p-4 text-center`}>
-                  <dt className="text-sm text-ink-muted">{f.label}</dt>
-                  <dd className="font-display text-4xl font-bold text-brand-700">{formatNumber(locale, f.value)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
+        <div className="space-y-4">
+          {section.image && <Img image={section.image} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-video w-full rounded-lg object-cover" />}
+          <dl className="grid grid-cols-2 gap-3">
+            {figures.slice(0, 4).map((f) => (
+              <div key={f.label} className={`${card} flex flex-col-reverse p-4 text-center`}>
+                <dt className="text-sm text-ink-muted">{f.label}</dt>
+                <dd className="font-display text-4xl font-bold text-brand-700">{formatNumber(locale, f.value)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   )

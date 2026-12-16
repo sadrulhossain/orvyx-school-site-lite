@@ -13,7 +13,7 @@ readable message if the data is invalid (`pnpm validate`, or the docker build).
 | `academics.js`, `results.js`, `admission.js`, `downloads.js` | Levels and calendar; result summaries; admission information; PDF files |
 | `gallery.js` | Albums (6 to 24 photos each) and video link cards |
 
-Several of these are not shown yet: their pages arrive in phases S4 and S5. Menu links to those pages give the 404 page until then.
+Several of these are not shown yet: their pages arrive in phase S5. Menu links to those pages give the 404 page until then.
 
 ## Logo
 The only logo file is `content/brand/logo.png`: square, 512 x 512 pixels, transparent background. To use a school's logo:
@@ -29,6 +29,11 @@ Colours, radii and shadows are tokens in `src/styles/portal.css`. To re-colour a
 `accent` ramp; keep the contrast readable (WCAG AA). The dummy logo has its own colours in `scripts/brand.js`.
 Fonts (Inter for Latin, Noto Sans Bengali for Bangla) are served from `public/fonts` with their licences; the stack is in
 `src/styles/base.css` and `portal.css`, the faces in `src/styles/fonts.css`. The site loads nothing from another host.
+
+## Downloads (PDF)
+Put the school's PDFs in `public/downloads/` under the same file names, then set `size` and `date` in `src/data/downloads.js`.
+To recreate the English samples, delete a file and run `node scripts/make-downloads.js` (`pnpm downloads`) in the node container;
+it never overwrites an existing file.
 
 ## Second language
 Every translatable field has a default key and a `_2nd` key (`title`, `title_2nd`). An empty `_2nd` falls back to the default text.

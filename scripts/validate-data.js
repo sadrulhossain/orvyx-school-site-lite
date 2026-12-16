@@ -37,6 +37,12 @@ for (const [name, schema] of Object.entries(schemas)) {
   }
 }
 
+// Every listed download must be in public/downloads.
+const publicDir = fileURLToPath(new URL('../public', import.meta.url))
+for (const [i, row] of (Array.isArray(loaded.downloads) ? loaded.downloads : []).entries()) {
+  if (typeof row?.file === 'string' && !existsSync(join(publicDir, row.file))) problems.push(`downloads.${i}.file: "${row.file}" not found in public/ (pnpm downloads)`)
+}
+
 // PDF references must name a download (checked once every file has parsed).
 if (problems.length === 0) problems.push(...referenceProblems(loaded))
 

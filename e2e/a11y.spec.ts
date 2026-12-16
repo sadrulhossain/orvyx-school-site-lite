@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 // WCAG 2.1 A/AA scan of every public page in both languages, against the nginx preview of ./out (no screenshots).
-const paths = ['/', '/about/', '/gallery/', '/contact/', '/privacy/', '/terms/', '/missing-page/']
+const paths = ['/', '/about/', '/about/governing-body/', '/about/recognition/', '/messages/', '/messages/principal/', '/faculty/', '/staff/', '/academic/', '/academic/primary/', '/academic/routines/', '/calendar/', '/syllabus/', '/admission/', '/gallery/', '/contact/', '/privacy/', '/terms/', '/missing-page/']
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 
 const summary = (violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations']) =>

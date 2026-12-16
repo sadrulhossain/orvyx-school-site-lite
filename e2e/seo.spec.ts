@@ -40,7 +40,7 @@ test('second locale: lang, canonical and a switcher link to the same page', asyn
 })
 
 test('unknown pages answer 404 with the 404 page', async ({ request }) => {
-  for (const url of ['/nope/', '/en/nope/', '/faculty/']) {
+  for (const url of ['/nope/', '/en/nope/', '/messages/librarian/']) {
     const response = await request.get(url)
     expect(response.status(), url).toBe(404)
     expect(await response.text()).toContain('404')
