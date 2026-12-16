@@ -3,7 +3,17 @@
 Everything a school sees comes from `src/data/*.js`, `content/images/` and the theme tokens. The build fails with a
 readable message if the data is invalid (`pnpm validate`, or the docker build).
 
-The school content files arrive in phase S1; until then `src/data/` holds the template's sample.
+| File | What it holds |
+|------|---------------|
+| `settings.js` | Default language, school name, tagline, established year, school code, office hours, address, phone, socials, contact and quick action switches, footer credit |
+| `sections.js`, `navigation.js`, `slides.js` | Home page blocks, the six menu groups, hero slides |
+| `notices.js`, `news.js` | Notice board; news and events |
+| `people.js`, `alumni.js` | Leadership messages, governing body, faculty, staff; alumni |
+| `about.js`, `clubs.js`, `achievements.js` | History, mission, key figures; clubs; counters and honours |
+| `academics.js`, `results.js`, `admission.js`, `downloads.js` | Levels and calendar; result summaries; admission information; PDF files |
+| `gallery.js` | Albums (6 to 24 photos each) and video link cards |
+
+Several of these are not shown yet: their pages arrive in phases S2 to S5.
 
 ## Brand
 Colours, radii, shadows and the heading font are tokens in `src/styles/portal.css` (`--color-brand-*`, `--color-accent-*`,
@@ -12,11 +22,11 @@ Colours, radii, shadows and the heading font are tokens in `src/styles/portal.cs
 
 ## Second language
 Every translatable field has a default key and a `_2nd` key (`title`, `title_2nd`). An empty `_2nd` falls back to the default text.
-- Languages are set at build time in `.env`: `LOCALE_DEFAULT=en`, `LOCALE_SUPPORTED=en,bn`. The default language is at the
-  root, the second under `/<code>/`.
-- UI strings (menu, footer, legal text) are in `src/messages/en.json` and `src/messages/second.json`.
-- One language only: set `LOCALE_SUPPORTED=en`. No second routes, sitemap entries or switcher are generated.
-- A different second language: change the code in `LOCALE_SUPPORTED`, translate `second.json`, fill the `_2nd` fields.
+- `default_language` in `settings.js` (`bn` or `en`) is served at the root, and every plain field is written in it.
+  Changing it means swapping the text between `x` and `x_2nd` in every data file.
+- `LOCALE_SUPPORTED=bn,en` in `.env` lists the languages to build; the second one is served under `/<code>/`.
+- UI strings (menu, footer, legal text) are in `src/messages/en.json` and `src/messages/bn.json`.
+- One language only: set `LOCALE_SUPPORTED` to the default one. No second routes, sitemap entries or switcher are generated.
 
 ## Images
 Put originals (jpg or png) in `content/images/` and refer to them by file name (`image: 'hero.jpg'`). `scripts/images.js` writes

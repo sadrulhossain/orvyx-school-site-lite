@@ -11,8 +11,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      LOCALE_DEFAULT: en
-      LOCALE_SUPPORTED: en,bn
+      LOCALE_SUPPORTED: bn,en
       SITE_URL: http://127.0.0.1:28490
     steps:
       - uses: actions/checkout@v4

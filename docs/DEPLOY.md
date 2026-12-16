@@ -4,7 +4,7 @@ The site is the folder `./out`. Build it with `docker compose run --rm --no-deps
 
 Before building for production, set in `.env` (or the host's build settings):
 - `SITE_URL=https://www.example.com` (canonical URLs, sitemap, social cards; no trailing slash)
-- `LOCALE_DEFAULT` and `LOCALE_SUPPORTED` (see CUSTOMIZE.md)
+- `LOCALE_SUPPORTED` (see CUSTOMIZE.md; the default language is in `src/data/settings.js`)
 
 Every host needs the same four things, which the files in `public/` already provide: clean URLs (`/about/` serves
 `about/index.html`), the exported `404.html` for unknown paths, security headers, and long caching for `/_next/static/`.
@@ -32,8 +32,8 @@ A target that is not configured is not an error: its job runs, prints a notice a
 | Cloudflare Pages | secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`, variable `CLOUDFLARE_PROJECT` |
 | Netlify | secrets `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` |
 
-Set the variable `SITE_URL` to the live address (canonical URLs, sitemap, no trailing slash) and, if different from the defaults `en` and `en,bn`,
-`LOCALE_DEFAULT` and `LOCALE_SUPPORTED`. For a sub-path by hand set `BASE_PATH=/<repo-name>` and `SITE_URL=https://<user>.github.io/<repo-name>` when building (`BASE_PATH` is empty by default). A real deploy failure (bad token, Pages not enabled) still fails the run, on purpose.
+Set the variable `SITE_URL` to the live address (canonical URLs, sitemap, no trailing slash) and, if different from the default `bn,en`,
+`LOCALE_SUPPORTED`. For a sub-path by hand set `BASE_PATH=/<repo-name>` and `SITE_URL=https://<user>.github.io/<repo-name>` when building (`BASE_PATH` is empty by default). A real deploy failure (bad token, Pages not enabled) still fails the run, on purpose.
 
 ## GitHub release
 Pushing a tag `v*` runs `.github/workflows/release.yml`, which builds the site and attaches `site-<tag>.zip` (the contents of `out/`).

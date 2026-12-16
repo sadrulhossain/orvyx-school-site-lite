@@ -7,14 +7,8 @@
     "explore": "Explore",
     "labels": {
       "about": "About",
-      "services": "Services",
-      "pricing": "Pricing",
-      "testimonials": "Reviews",
       "gallery": "Gallery",
-      "faq": "FAQ",
-      "team": "Team",
-      "contact": "Contact",
-      "blog": "Blog"
+      "location": "Contact"
     }
   },
   "language": {
@@ -29,8 +23,7 @@
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "legal": "Legal",
-    "links": "Important links",
-    "services": "Services"
+    "links": "Important links"
   },
   "days": {
     "mon": "Monday",
@@ -50,23 +43,16 @@
     "visit": "Visit",
     "details": "Details",
     "whatsapp": "WhatsApp",
-    "seePricing": "See pricing",
-    "popular": "Popular",
     "close": "Close",
     "open": "View larger image",
-    "heroContact": "Get in touch with us today",
-    "heroAbout": "Learn more about our story"
+    "heroContact": "Contact us",
+    "heroAbout": "About our school"
   },
   "pages": {
     "about": "About us",
-    "services": "Services",
-    "pricing": "Pricing",
     "gallery": "Gallery",
-    "faq": "FAQ",
     "privacy": "Privacy policy",
-    "terms": "Terms of use",
-    "back": "Back to services",
-    "allServices": "All services"
+    "terms": "Terms of use"
   },
   "notFound": {
     "title": "Page not found",
@@ -74,23 +60,19 @@
     "home": "Go to the home page"
   },
   "legal": {
-    "updated": "This text is a general template. Please have it reviewed for your business before relying on it.",
+    "updated": "This text is a general template. Please have it reviewed for your school before relying on it.",
     "privacy": [
       {
         "heading": "What we collect",
-        "body": "{site} collects only what you send us, such as your name, email address, phone number and message when you use the contact form."
+        "body": "The website of {site} has no forms or accounts and does not ask you for personal information. If you call or write to us, we receive what you send."
       },
       {
         "heading": "How we use it",
-        "body": "We use your details to answer your enquiry. We do not sell them and we share them only with providers who help us run this website."
+        "body": "We use your details only to answer you. We do not sell them."
       },
       {
         "heading": "Cookies",
         "body": "This website does not use advertising or tracking cookies."
-      },
-      {
-        "heading": "Your rights",
-        "body": "You can ask us at any time to see, correct or delete the personal data we hold about you."
       },
       {
         "heading": "Contact",
@@ -108,15 +90,7 @@
       },
       {
         "heading": "Accuracy",
-        "body": "We try to keep the information accurate and up to date, but we cannot guarantee it is free of errors."
-      },
-      {
-        "heading": "Liability",
-        "body": "To the extent the law allows, {site} is not liable for losses arising from the use of this website."
-      },
-      {
-        "heading": "Changes",
-        "body": "We may update these terms from time to time. The version on this page is the current one."
+        "body": "We try to keep the information accurate and up to date. For dates and fees, please confirm with the school office."
       },
       {
         "heading": "Contact",
@@ -128,7 +102,7 @@
     "title": "Contact us",
     "intro": "Get in touch using the details below.",
     "details": "Our details",
-    "hours": "Opening hours",
+    "hours": "Office hours",
     "map": "Open in maps"
   }
 }

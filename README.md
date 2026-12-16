@@ -1,10 +1,11 @@
 # orvyx-school-site-lite
 
 A static, two-language school website kit: one Next.js 16 site, no backend, no database. Content lives in
-`src/data/*.js`; the build produces plain files in `./out` that any static host can serve. English plus an optional
-second language (Bangla).
+`src/data/*.js`; the build produces plain files in `./out` that any static host can serve. Bangla by default, with an
+optional second language (English).
 
-Status: in development ([docs/PHASES.md](docs/PHASES.md)). Until phase S1, pages still show the template's sample content.
+Status: in development ([docs/PHASES.md](docs/PHASES.md)). Bangla is served at the root and English under `/en/`.
+The header, home sections and most pages arrive in phases S2 to S5.
 
 ## Quick start (Docker, no local Node needed)
 ```sh

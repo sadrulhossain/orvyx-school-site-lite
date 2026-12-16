@@ -9,7 +9,7 @@ CHROME_PATH="$(node -e "import('@playwright/test').then((m) => console.log(m.chr
 export CHROME_PATH
 bad=0
 
-for path in / /about/ /services/daily-bread/ /gallery/ /bn/ /bn/contact/; do
+for path in / /about/ /gallery/ /contact/ /en/ /en/contact/; do
   out="/tmp/lighthouse.json"
   npx --yes "lighthouse@$LIGHTHOUSE_VERSION" "$origin$path" --quiet --only-categories=performance,seo \
     --chrome-flags="--headless=new --no-sandbox" --output=json --output-path="$out" >/dev/null 2>&1 || { echo "FAIL $path (lighthouse did not run)"; bad=1; continue; }

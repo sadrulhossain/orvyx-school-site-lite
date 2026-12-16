@@ -7,12 +7,12 @@ import { LanguageSwitcher } from './LanguageSwitcher'
 import { MobileNav } from './MobileNav'
 import { SiteLogo } from './SiteLogo'
 
-/** Sticky glass header: logo, one link per visible section (the hero is the page top, contact has its own button). */
+/** Sticky glass header: logo, one link per section that has a page (contact has its own button). */
 export function Header({ locale, settings, sections, messages }: { locale: string; settings: Settings; sections: Section[]; messages: Messages }) {
   const home = localePath(locale)
   const links = navItems(locale, sections, messages)
   const contact = localePath(locale, '/contact')
-  const hasContact = sections.some((s) => s.key === 'contact')
+  const hasContact = sections.some((s) => s.key === 'location')
   const switcher = locales.length > 1 && <LanguageSwitcher current={locale} label={messages.language.label} locales={locales} unprefixed={defaultLocale} />
 
   return (

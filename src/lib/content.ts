@@ -9,6 +9,12 @@ export interface Media {
 }
 
 export interface Settings {
+  default_language: 'bn' | 'en'
+  established: number | null
+  school_code: string | null
+  quick_actions: { notices: boolean; results: boolean; admission: boolean; admission_form: boolean; contact: boolean }
+  /** The footer credit line. */
+  credit: boolean
   site_name: string
   tagline: string | null
   logo: string | null
@@ -35,42 +41,139 @@ export interface Section {
   is_visible: boolean
 }
 
-export interface Service {
-  id: number
+export interface Line {
+  text: string
+}
+
+export interface Dated {
+  date: string
+  title: string
+}
+
+export interface Figure {
+  label: string
+  value: number
+}
+
+export interface MenuGroup {
+  key: string
+  label: string
+  items: { label: string; href: string }[]
+}
+
+export interface Slide {
+  image: Media | null
+  caption: string
+  link: string | null
+}
+
+export interface Notice {
+  slug: string
+  date: string
+  category: 'general' | 'academic' | 'exam' | 'admission'
+  new: boolean
+  title: string
+  text: string
+  pdf: string | null
+}
+
+export interface NewsItem {
+  slug: string
+  category: 'general' | 'academic' | 'cultural'
+  date: string
+  event_date: string | null
+  image: Media | null
+  title: string
+  text: string
+}
+
+export interface Person {
+  slug: string
+  role: 'chairperson' | 'principal' | 'assistant_head' | 'governing_member' | 'faculty' | 'staff'
+  order: number
+  avatar: string
+  name: string
+  department: string | null
+  short: string | null
+  message: string | null
+}
+
+export interface About {
+  history: string
+  mission: string
+  vision: string
+  figures: Figure[]
+}
+
+export interface Club {
+  slug: string
+  name: string
+  text: string
+  activities: Line[]
+  image: Media | null
+}
+
+export interface Level {
   slug: string
   title: string
-  description: string | null
-  image: Media | null
+  classes: string
+  summary: string
+  subjects: Line[]
+  routine: string | null
 }
 
-export interface PricingPlan {
-  id: number
-  /** Slug of the service the plan belongs to. */
-  service: string
+export interface ResultSheet {
+  slug: string
+  exam: string
+  year: number
+  rows: { label: string; appeared: number; passed: number; top_grade: number }[]
+  pdf: string | null
+}
+
+export interface Photo {
+  image: Media | null
+  caption: string | null
+}
+
+export interface Album {
+  slug: string
+  date: string
   title: string
-  price: string
-  unit: string | null
-  description: string | null
-  features: string[]
-  featured: boolean
+  photos: Photo[]
 }
 
-export interface Testimonial {
-  id: number
-  author_name: string
-  author_role: string | null
-  quote: string
-  image: Media | null
+export interface Video {
+  title: string
+  url: string
+  poster: Media | null
 }
 
-export interface TeamMember {
-  id: number
+export interface Alumnus {
+  slug: string
+  avatar: string
   name: string
-  role: string
-  bio: string | null
-  image: Media | null
+  batch: number
+  institution: string
+  note: string | null
 }
 
+export interface Admission {
+  steps: Line[]
+  eligibility: { level: string; age: string }[]
+  dates: Dated[]
+  fees: { visible: boolean; rows: { item: string; amount: string }[] }
+  faq: { question: string; answer: string }[]
+}
+
+export interface Download {
+  id: string
+  file: string
+  size: string
+  date: string
+  title: string
+}
+
+/** One picture of the gallery grid (all albums in one list until phase S5). */
 export interface GalleryItem {
   id: number
   title: string | null
@@ -78,25 +181,27 @@ export interface GalleryItem {
   image: Media | null
 }
 
-export interface Faq {
-  id: number
-  question: string
-  answer: string
-}
-
 export interface Content {
   settings: Settings
   /** Visible sections in display order. */
   sections: Section[]
-  services: Service[]
-  pricing: PricingPlan[]
-  testimonials: Testimonial[]
-  team: TeamMember[]
-  gallery: GalleryItem[]
-  faqs: Faq[]
+  navigation: MenuGroup[]
+  slides: Slide[]
+  notices: Notice[]
+  news: NewsItem[]
+  people: Person[]
+  about: About
+  clubs: Club[]
+  achievements: { counters: Figure[]; honours: Dated[] }
+  academics: { levels: Level[]; calendar: Dated[] }
+  results: ResultSheet[]
+  gallery: { albums: Album[]; videos: Video[] }
+  alumni: Alumnus[]
+  admission: Admission
+  downloads: Download[]
 }
 
-/** Section keys that have a page of their own, and where it lives. The header links here instead of to a Home anchor. */
-export const SECTION_PAGES: Record<string, string> = { about: '/about', services: '/services', pricing: '/pricing', gallery: '/gallery', faq: '/faq' }
+/** Section keys that have a page of their own, and where it lives. The header links only to these until phase S2. */
+export const SECTION_PAGES: Record<string, string> = { about: '/about', gallery: '/gallery', location: '/contact' }
 
 export { getContent } from '../data/index.js'

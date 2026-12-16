@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { pricingProblems, schemas } from '../src/data/schema.js'
+import { referenceProblems, schemas } from '../src/data/schema.js'
 
 const dir = resolve(process.argv[2] ?? fileURLToPath(new URL('../src/data', import.meta.url)))
 const images = fileURLToPath(new URL('../content/images', import.meta.url))
@@ -15,7 +15,7 @@ function checkImages(value, where) {
   if (Array.isArray(value)) return value.forEach((item, i) => checkImages(item, `${where}.${i}`))
   if (!value || typeof value !== 'object') return
   for (const [key, item] of Object.entries(value)) {
-    if (['image', 'logo', 'favicon', 'og_image'].includes(key) && typeof item === 'string') {
+    if (['image', 'logo', 'favicon', 'og_image', 'poster'].includes(key) && typeof item === 'string') {
       if (!existsSync(join(images, item))) problems.push(`${where}.${key}: image "${item}" not found in content/images`)
     } else checkImages(item, `${where}.${key}`)
   }
@@ -37,8 +37,8 @@ for (const [name, schema] of Object.entries(schemas)) {
   }
 }
 
-// A plan must name an existing service (checked once every file has parsed).
-if (problems.length === 0) problems.push(...pricingProblems(loaded))
+// PDF references must name a download (checked once every file has parsed).
+if (problems.length === 0) problems.push(...referenceProblems(loaded))
 
 if (problems.length) {
   console.error(`data: ${problems.length} problem(s) in ${dir}`)

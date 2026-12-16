@@ -25,7 +25,6 @@ services:
       - PNPM_STORE_DIR=/app/node_modules/.pnpm-store
       - APP_DOMAIN=${APP_DOMAIN}
       - SCHOOL_DEV_PORT=${SCHOOL_DEV_PORT}
-      - LOCALE_DEFAULT=${LOCALE_DEFAULT}
       - LOCALE_SUPPORTED=${LOCALE_SUPPORTED}
       - SITE_URL=${SITE_URL:-http://127.0.0.1:${SCHOOL_PREVIEW_PORT}}
     ports:
@@ -49,7 +48,6 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
       - COREPACK_ENABLE_DOWNLOAD_PROMPT=0
       - PNPM_STORE_DIR=/app/node_modules/.pnpm-store
-      - LOCALE_DEFAULT=${LOCALE_DEFAULT}
       - LOCALE_SUPPORTED=${LOCALE_SUPPORTED}
       - SITE_URL=${SITE_URL:-http://127.0.0.1:${SCHOOL_PREVIEW_PORT}}
 

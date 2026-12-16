@@ -66,8 +66,8 @@ const DAY_IRI: Record<string, string> = {
   sun: 'Sunday',
 }
 
-/** schema.org LocalBusiness from settings.js; empty fields are left out. */
-export function localBusinessJsonLd(settings: Settings, locale: string): Record<string, unknown> {
+/** schema.org School (an EducationalOrganization) from settings.js; empty fields are left out. */
+export function schoolJsonLd(settings: Settings, locale: string): Record<string, unknown> {
   const opening = Object.entries(settings.hours ?? {})
     .filter(([day, entry]) => DAY_IRI[day] && !entry.closed && entry.open && entry.close)
     .map(([day, entry]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAY_IRI[day], opens: entry.open, closes: entry.close }))
@@ -75,7 +75,8 @@ export function localBusinessJsonLd(settings: Settings, locale: string): Record<
 
   return clean({
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'School',
+    foundingDate: settings.established ? String(settings.established) : undefined,
     name: settings.site_name,
     description: settings.tagline,
     url: absolute(localePath(locale)),
