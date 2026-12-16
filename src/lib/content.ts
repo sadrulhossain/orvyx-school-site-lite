@@ -102,6 +102,7 @@ export interface About {
   history: string
   mission: string
   vision: string
+  recognition: { title: string; text: string; year: number }[]
   figures: Figure[]
 }
 

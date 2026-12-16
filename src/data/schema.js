@@ -78,7 +78,7 @@ export const peopleSchema = unique(
   'person slug',
 )
 
-export const aboutSchema = z.strictObject({ ...tr('history'), ...tr('mission'), ...tr('vision'), figures })
+export const aboutSchema = z.strictObject({ ...tr('history'), ...tr('mission'), ...tr('vision'), recognition: z.array(z.strictObject({ ...tr('title'), ...tr('text'), year: z.int().min(1800).max(2100) })), figures })
 
 export const clubsSchema = unique(z.strictObject({ slug, ...tr('name'), ...tr('text'), activities: lines, image }), 'slug', 'club slug')
 

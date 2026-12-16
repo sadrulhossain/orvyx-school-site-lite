@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase S4: about, people, academic and admission pages in both languages, and sample PDF downloads.
 - Phase S3: home page with slider, notices, leadership messages, news, clubs, achievements, gallery, alumni and location.
 - Phase S2: blue school theme, self-hosted fonts, top bar, drop-down menu, footer, logo and brand script.
 - Phase S1: school content model with sample data in Bangla and English; Bangla is the default language.
