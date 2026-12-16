@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lighthouse (performance >= 95, SEO = 100) on key pages of the preview. Runs inside the e2e service (`docker compose --profile e2e run --rm --no-deps e2e sh scripts/lighthouse.sh`):
+# Lighthouse (performance >= 95, SEO = 100) on key pages of the preview. Runs inside the e2e container (`docker compose --profile e2e run --rm --no-deps e2e sh scripts/lighthouse.sh`):
 # it has Chromium and reaches nginx by name. Lighthouse itself is a pinned tool, not a dependency (docs/VERSIONS.md).
 set -eu
 cd /app
@@ -9,7 +9,7 @@ CHROME_PATH="$(node -e "import('@playwright/test').then((m) => console.log(m.chr
 export CHROME_PATH
 bad=0
 
-for path in / /about/ /gallery/ /contact/ /en/ /en/contact/; do
+for path in / /notices/admission-open/ /gallery/ /en/ /en/notices/admission-open/ /en/gallery/; do
   out="/tmp/lighthouse.json"
   npx --yes "lighthouse@$LIGHTHOUSE_VERSION" "$origin$path" --quiet --only-categories=performance,seo \
     --chrome-flags="--headless=new --no-sandbox" --output=json --output-path="$out" >/dev/null 2>&1 || { echo "FAIL $path (lighthouse did not run)"; bad=1; continue; }

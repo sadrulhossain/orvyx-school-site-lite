@@ -46,3 +46,16 @@ test('unknown pages answer 404 with the 404 page', async ({ request }) => {
     expect(await response.text()).toContain('404')
   }
 })
+
+test('every page in the sitemap has a title, description, canonical and hreflang for both languages', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text()
+  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = pathOf(match[1]!)
+    const html = await (await request.get(path)).text()
+    expect(html, path).toContain(`<html lang="${path.startsWith('/en/') ? 'en' : 'bn'}"`)
+    expect(html, path).toMatch(/<title>[^<]+<\/title>/)
+    expect(html, path).toMatch(/<meta name="description" content="[^"]+"/)
+    expect(pathOf(html.match(/rel="canonical" href="([^"]+)"/)![1]!), path).toBe(path)
+    for (const code of ['en', 'bn', 'x-default']) expect(html, path).toMatch(new RegExp(`hrefLang="${code}"`, 'i'))
+  }
+})

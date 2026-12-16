@@ -1,5 +1,5 @@
 #!/bin/sh
-# Static export into /app/out (STATIC_EXPORT=1 is set by the build service).
+# Static export into /app/out (STATIC_EXPORT=1 is set by the build container).
 set -eu
 cd /app
 corepack enable

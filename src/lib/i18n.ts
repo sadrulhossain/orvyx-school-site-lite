@@ -47,7 +47,7 @@ export function localePath(locale: string, path = '/', unprefixed = defaultLocal
 
 /**
  * Removes a leading locale prefix from a browser pathname: "/bn/about/" -> "/about/", "/bn/" -> "/".
- * Client components get `all` and `unprefixed` as props because the env vars exist only at build time.
+ * Browser components get `all` and `unprefixed` as props because the env vars exist only at build time.
  */
 export function stripLocale(pathname: string, all: string[] = locales, unprefixed = defaultLocale): string {
   for (const code of all) {

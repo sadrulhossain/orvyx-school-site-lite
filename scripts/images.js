@@ -57,7 +57,7 @@ for (const file of (await readdir(SOURCE)).sort()) {
     const name = `${base}-${w}.webp`
     expected.add(name)
     if (!(await newer(join(OUTPUT, name), input))) {
-      await sharp(input).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 80 }).toFile(join(OUTPUT, name))
+      await sharp(input).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 70 }).toFile(join(OUTPUT, name))
       written++
     }
     variants[w] = `/images/${name}`

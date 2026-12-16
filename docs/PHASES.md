@@ -14,6 +14,9 @@ Tick a phase only when it is finished and committed.
 | [ ] | S7 | SEO, quality gates, release documents, tag | SS4 |
 
 ## Open checks
-- Lighthouse performance 71-85 after S6 (floor 95), measured under Docker on this machine; SEO 100. Cause not yet investigated.
-- Image scan (2026-12-16): nginx 1.30.6 has HIGH/CRITICAL findings fixed in 1.30.7; the node image needs the Alpine
-  OpenSSL and BusyBox updates. Pins in docs/VERSIONS.md are unchanged.
+- S7 gate not met (2026-12-16): Lighthouse performance 62-85 with default settings, SEO 100. The run machine is slow and shared
+  (benchmark 255-860; runs vary by about 10 points). Without the extra CPU slowdown: notice pages 99-100, gallery 85-95,
+  home 87-90. Re-run `scripts/lighthouse.sh` on an idle machine or a deployed copy.
+- No v1.0.0 tag until that passes.
+- Wording exceptions in docs/TERMS.md await approval. Bangla text needs a native reader.
+- "No text from any external website" cannot be checked by script: the text was written for this kit; photos are credited.

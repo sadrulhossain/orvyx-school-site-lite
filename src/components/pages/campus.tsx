@@ -66,9 +66,9 @@ export function GalleryPage({ locale }: { locale: string }) {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[...albums]
           .sort((a, b) => b.date.localeCompare(a.date))
-          .map((album) => (
+          .map((album, i) => (
             <li key={album.slug} className={`${card} relative overflow-hidden`}>
-              {album.photos[0]?.image && <Img image={album.photos[0].image} sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" />}
+              {album.photos[0]?.image && <Img image={album.photos[0].image} priority={i === 0} sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-[3/2] w-full object-cover" />}
               <div className="p-4">
                 <h2 className="text-lg font-bold">
                   <Link prefetch={false} href={localePath(locale, `/gallery/${album.slug}/`)} className="text-brand-700 underline after:absolute after:inset-0">

@@ -78,7 +78,7 @@ type PageTitle = keyof ReturnType<typeof getMessages>['pages']
 const titled = (key: PageTitle) => (locale: string) => getMessages(locale).pages[key]
 
 export interface PageEntry {
-  /** URL segments below the locale root: ['about'], ['services', 'daily-bread']. */
+  /** URL segments below the locale root: ['about'], ['clubs', 'science']. */
   path: string[]
   screen: Screen<any> // eslint-disable-line @typescript-eslint/no-explicit-any
   extra: object

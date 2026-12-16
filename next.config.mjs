@@ -1,5 +1,5 @@
 // Static site: `next build` writes ./out. No server runtime, no middleware, no Cache Components.
-// STATIC_EXPORT=1 (the build service) writes the export to ./out (with distDir set, Next exports there) so it does not clash with the dev server's .next.
+// STATIC_EXPORT=1 (the build container) writes the export to ./out (with distDir set, Next exports there) so it does not clash with the dev server's .next.
 
 import settings from './src/data/settings.js'
 
