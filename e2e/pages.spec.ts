@@ -5,6 +5,7 @@ test('every route in the sitemap loads without a form, and every PDF link works'
   const xml = await (await request.get('/sitemap.xml')).text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname)
   const downloads = new Set<string>()
+  const links = new Set<string>()
 
   for (const prefix of ['', '/en']) {
     for (const path of ['/about/governing-body/', '/messages/principal/', '/faculty/', '/academic/secondary/', '/calendar/', '/syllabus/', '/admission/']) {
@@ -17,8 +18,11 @@ test('every route in the sitemap loads without a form, and every PDF link works'
     const html = await response.text()
     expect(html, path).not.toMatch(/<(form|input|textarea|select)[\s>]/)
     for (const match of html.matchAll(/href="([^"]+\.pdf)"/g)) downloads.add(match[1]!)
+    // Links to pages of this site (not files, not other hosts).
+    for (const match of html.matchAll(/<a [^>]*href="(\/[^"#?]*\/)"/g)) links.add(match[1]!)
   }
 
+  for (const link of links) expect((await request.get(link)).status(), link).toBe(200)
   expect(downloads.size).toBe(5)
   for (const file of downloads) {
     const response = await request.get(file)

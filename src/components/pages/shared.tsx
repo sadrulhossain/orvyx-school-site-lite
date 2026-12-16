@@ -67,7 +67,7 @@ export function Table({ caption, head, rows }: { caption: string; head: string[]
       <thead className="bg-brand-50">
         <tr>
           {head.map((h) => (
-            <th key={h} scope="col" className="px-4 py-3 text-start font-semibold">
+            <th key={h} scope="col" className="px-2 py-3 sm:px-4 text-start font-semibold">
               {h}
             </th>
           ))}
@@ -77,7 +77,7 @@ export function Table({ caption, head, rows }: { caption: string; head: string[]
         {rows.map((row, i) => (
           <tr key={i} className="border-t border-line align-top">
             {row.map((cell, c) => (
-              <td key={c} className="px-4 py-3">
+              <td key={c} className="px-2 py-3 sm:px-4">
                 {cell}
               </td>
             ))}

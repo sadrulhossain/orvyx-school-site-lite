@@ -54,6 +54,7 @@ export const settingsSchema = z.strictObject({
   email: z.email().nullable(),
   social_links: z.partialRecord(z.enum(SOCIAL_NETWORKS), z.url()),
   map_url: z.url().nullable(),
+  map_frame: z.strictObject({ visible: z.boolean(), url: z.url().nullable() }),
   seo: z.strictObject({ ...tr('title'), ...tr('description') }),
   contact: flags('call', 'whatsapp', 'email', 'hours', 'map'),
   quick_actions: flags('notices', 'results', 'admission', 'admission_form', 'contact'),
@@ -66,9 +67,11 @@ export const navigationSchema = unique(z.strictObject({ key: slug, ...tr('label'
 
 export const slidesSchema = z.array(z.strictObject({ image, ...tr('caption'), link: sitePath.nullable() })).min(3).max(5)
 
-export const noticesSchema = unique(z.strictObject({ slug, date, category: z.enum(NOTICE_CATEGORIES), new: z.boolean(), ...tr('title'), ...tr('text'), pdf: slug.nullable() }), 'slug', 'notice slug')
+const itemSlug = (categories) => slug.refine((s) => !categories.includes(s), 'this name is used by a category page')
 
-export const newsSchema = unique(z.strictObject({ slug, category: z.enum(NEWS_CATEGORIES), date, event_date: date.nullable(), image, ...tr('title'), ...tr('text') }), 'slug', 'news slug')
+export const noticesSchema = unique(z.strictObject({ slug: itemSlug(NOTICE_CATEGORIES), date, category: z.enum(NOTICE_CATEGORIES), new: z.boolean(), ...tr('title'), ...tr('text'), pdf: slug.nullable() }), 'slug', 'notice slug')
+
+export const newsSchema = unique(z.strictObject({ slug: itemSlug(NEWS_CATEGORIES), category: z.enum(NEWS_CATEGORIES), date, event_date: date.nullable(), image, ...tr('title'), ...tr('text') }), 'slug', 'news slug')
 
 export const peopleSchema = unique(
   z

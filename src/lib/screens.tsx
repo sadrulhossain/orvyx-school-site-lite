@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactElement } from 'react'
-import { HoursList } from '../components/HoursList'
 import { AboutPage, GoverningBodyPage, RecognitionPage } from '../components/pages/about'
 import { AcademicPage, CalendarPage, LevelPage, RoutinesPage, SyllabusPage } from '../components/pages/academic'
 import { AdmissionPage } from '../components/pages/admission'
+import { AlbumPage, AlumniPage, ClubPage, ClubsPage, ContactPage, GalleryPage } from '../components/pages/campus'
+import { AchievementsPage, NEWS_CATEGORIES, NewsItemPage, NewsPage, NOTICE_CATEGORIES, NoticePage, NoticesPage, ResultsPage } from '../components/pages/updates'
 import { DirectoryPage, messageAuthors, MessagePage, MessagesPage } from '../components/pages/people'
 import { JsonLd } from '../components/JsonLd'
-import { SectionBlock, SectionRenderer } from '../components/sections'
-import { contactMethods, mapHref } from './contact'
-import { getContent, SECTION_PAGES } from './content'
+import { SectionRenderer } from '../components/sections'
+import { getContent } from './content'
 import { fill, getMessages } from './i18n'
 import { pageMetadata, schoolJsonLd } from './seo'
 
@@ -41,41 +41,6 @@ export const home: Screen = {
   },
 }
 
-/**
- * A page made of Home's section views: `main` is the page (its title is the h1 and the metadata title; a hidden or
- * missing section means the site does not offer it, so 404), `extra` sections are appended when visible.
- */
-export function sectionScreen(main: string, extra: string[] = []): Screen {
-  function load(locale: string) {
-    const content = getContent(locale)
-    const section = content.sections.find((s) => s.key === main)
-    if (!section) notFound()
-
-    return { section, extras: extra.flatMap((key) => content.sections.filter((s) => s.key === key)), settings: content.settings }
-  }
-
-  return {
-    metadata: (locale) => {
-      const { section, settings } = load(locale)
-
-      return pageMetadata({ locale, path: SECTION_PAGES[main] ?? `/${main}`, siteName: settings.site_name, title: section.title, description: section.content, image: section.image?.url })
-    },
-    Page: ({ locale }) => {
-      const { section, extras, settings } = load(locale)
-      const ctx = { locale, settings, messages: getMessages(locale) }
-
-      return (
-        <>
-          <SectionBlock section={section} page {...ctx} />
-          {extras.map((s) => (
-            <SectionBlock key={s.id} section={s} {...ctx} />
-          ))}
-        </>
-      )
-    },
-  }
-}
-
 /** Privacy and terms: text lives in messages/*.json (`legal.<kind>`), with the school name and email filled in from settings. */
 export function legalScreen(kind: 'privacy' | 'terms'): Screen {
   return {
@@ -99,60 +64,6 @@ export function legalScreen(kind: 'privacy' | 'terms'): Screen {
       )
     },
   }
-}
-
-/** Call, WhatsApp, email, hours and map link, each toggled by the flags in settings.js (no message form: the site has no server). */
-export const contact: Screen = {
-  metadata: (locale) => {
-    const t = getMessages(locale).contactPage
-
-    return pageMetadata({ locale, path: '/contact', siteName: getContent(locale).settings.site_name, title: t.title, description: t.intro })
-  },
-  Page: ({ locale }) => {
-    const { settings } = getContent(locale)
-    const messages = getMessages(locale)
-    const t = messages.contactPage
-    const methods = contactMethods(settings, messages.sections)
-    const mapUrl = mapHref(settings)
-
-    return (
-      <div className="mx-auto grid w-[92%] max-w-7xl gap-12 py-14 md:grid-cols-2">
-        <div className="space-y-4">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight">{t.title}</h1>
-          <p className="text-ink-muted">{t.intro}</p>
-        </div>
-
-        <aside className="space-y-8" aria-label={t.details}>
-          <section className="space-y-2">
-            <h2 className="text-xl font-semibold">{t.details}</h2>
-            <address className="space-y-1 not-italic text-ink-muted">
-              {settings.address && <p className="whitespace-pre-line">{settings.address}</p>}
-              {methods.map((m) => (
-                <p key={m.key}>
-                  <span className="text-ink">{m.label}: </span>
-                  <a href={m.href} className="text-brand-700 hover:underline">
-                    {m.text}
-                  </a>
-                </p>
-              ))}
-            </address>
-            {mapUrl && (
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-brand-700 underline">
-                {t.map}
-              </a>
-            )}
-          </section>
-
-          {settings.contact.hours && (
-            <section className="space-y-2">
-              <h2 className="text-xl font-semibold">{t.hours}</h2>
-              <HoursList settings={settings} messages={messages} />
-            </section>
-          )}
-        </aside>
-      </div>
-    )
-  },
 }
 
 /** An inner page: its title (also the metadata title), an optional description and its body. */
@@ -207,8 +118,39 @@ export function listPages(locale: string): PageEntry[] {
   add('calendar', inner('/calendar', titled('calendar'), (l) => <CalendarPage locale={l} />))
   add('syllabus', inner('/syllabus', titled('syllabus'), (l) => <SyllabusPage locale={l} />))
   add('admission', inner('/admission', titled('admission'), (l) => <AdmissionPage locale={l} />, (l) => getMessages(l).pages.admissionIntro))
-  if (visible('gallery')) add('gallery', sectionScreen('gallery'))
-  if (visible('location')) pages.push({ path: ['contact'], screen: contact, extra: {} })
+  /** A list page and one page per row. */
+  const collection = <T extends { slug: string }>(base: string, rows: (l: string) => T[], title: (row: T) => string, body: (l: string, slug: string) => ReactElement) => {
+    for (const { slug } of rows(locale)) {
+      add(`${base}/${slug}`, inner(`/${base}/${slug}`, (l) => title(rows(l).find((r) => r.slug === slug)!), (l) => body(l, slug)))
+    }
+  }
+
+  if (visible('notices')) {
+    add('notices', inner('/notices', titled('notices'), (l) => <NoticesPage locale={l} />))
+    for (const category of NOTICE_CATEGORIES) {
+      add(`notices/${category}`, inner(`/notices/${category}`, (l) => `${getMessages(l).pages.notices}: ${getMessages(l).categories[category]}`, (l) => <NoticesPage locale={l} category={category} />))
+    }
+    collection('notices', (l) => getContent(l).notices, (n) => n.title, (l, slug) => <NoticePage locale={l} slug={slug} />)
+  }
+  if (visible('news')) {
+    add('news', inner('/news', titled('news'), (l) => <NewsPage locale={l} />))
+    for (const category of NEWS_CATEGORIES) {
+      add(`news/${category}`, inner(`/news/${category}`, (l) => `${getMessages(l).pages.news}: ${getMessages(l).categories[category]}`, (l) => <NewsPage locale={l} category={category} />))
+    }
+    collection('news', (l) => getContent(l).news, (n) => n.title, (l, slug) => <NewsItemPage locale={l} slug={slug} />)
+  }
+  add('results', inner('/results', titled('results'), (l) => <ResultsPage locale={l} />, (l) => getMessages(l).pages.resultsIntro))
+  if (visible('clubs')) {
+    add('clubs', inner('/clubs', titled('clubs'), (l) => <ClubsPage locale={l} />))
+    collection('clubs', (l) => getContent(l).clubs, (c) => c.name, (l, slug) => <ClubPage locale={l} slug={slug} />)
+  }
+  if (visible('achievements')) add('achievements', inner('/achievements', titled('achievements'), (l) => <AchievementsPage locale={l} />))
+  if (visible('gallery')) {
+    add('gallery', inner('/gallery', titled('gallery'), (l) => <GalleryPage locale={l} />))
+    collection('gallery', (l) => getContent(l).gallery.albums, (a) => a.title, (l, slug) => <AlbumPage locale={l} slug={slug} />)
+  }
+  if (visible('alumni')) add('alumni', inner('/alumni', titled('alumni'), (l) => <AlumniPage locale={l} />))
+  if (visible('location')) add('contact', inner('/contact', (l) => getMessages(l).contactPage.title, (l) => <ContactPage locale={l} />, (l) => getMessages(l).contactPage.intro))
   pages.push({ path: ['privacy'], screen: legalScreen('privacy'), extra: {} }, { path: ['terms'], screen: legalScreen('terms'), extra: {} })
 
   return pages

@@ -81,25 +81,21 @@ const About: SectionView = ({ section, locale, messages }) => {
   )
 }
 
-/** On Home: eight photos and the video link card. On /gallery/: every album's photos (album pages are phase S5). */
-const Gallery: SectionView = ({ section, locale, messages, page }) => {
+/** Eight photos and the video link card; /gallery/ lists the albums. */
+const Gallery: SectionView = ({ section, locale, messages }) => {
   const { albums, videos } = getContent(locale).gallery
   const all = albums.flatMap((album) => album.photos).map((photo, i) => ({ id: i + 1, title: null, ...photo }))
   const video = videos[0]
 
   return (
-    <Frame section={section} page={page} tone="tint">
-      <GalleryGrid items={page ? all : all.slice(0, 8)} labels={messages.sections} columns={page ? 3 : 4} />
-      {!page && (
-        <>
-          {video && (
-            <div className="mx-auto mt-6 max-w-md">
-              <VideoCard video={video} label={messages.home.watch} sizes="28rem" />
-            </div>
-          )}
-          <MoreLink href={localePath(locale, '/gallery/')}>{messages.home.allPhotos}</MoreLink>
-        </>
+    <Frame section={section} tone="tint">
+      <GalleryGrid items={all.slice(0, 8)} labels={messages.sections} columns={4} />
+      {video && (
+        <div className="mx-auto mt-6 max-w-md">
+          <VideoCard video={video} label={messages.home.watch} sizes="28rem" />
+        </div>
       )}
+      <MoreLink href={localePath(locale, '/gallery/')}>{messages.home.allPhotos}</MoreLink>
     </Frame>
   )
 }
@@ -180,11 +176,11 @@ const views: Record<string, SectionView> = {
   location: Location,
 }
 
-/** One section by its key: the same view Home uses, so a dedicated page and Home never drift apart. */
+/** One section by its key; a key without a view shows its heading and text. */
 export function SectionBlock({ section, ...ctx }: { section: Section } & Ctx) {
   const View = views[section.key]
 
-  return View ? <View section={section} {...ctx} /> : <Frame section={section} page={ctx.page} />
+  return View ? <View section={section} {...ctx} /> : <Frame section={section} />
 }
 
 /** The given sections in order; hidden ones render nothing. */

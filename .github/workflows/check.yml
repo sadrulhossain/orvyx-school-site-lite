@@ -23,6 +23,7 @@ jobs:
       - name: Data, tests, types
         run: |
           node scripts/validate-data.js
+          node scripts/check-notices.js
           node --test scripts/*.test.js
           pnpm typecheck
           node scripts/check-floors.mjs
