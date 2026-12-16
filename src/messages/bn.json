@@ -30,8 +30,6 @@
     "sun": "রবিবার"
   },
   "sections": {
-    "empty": "এখানে এখনও কিছু নেই।",
-    "readMore": "আরও জানুন",
     "contactIntro": "যোগাযোগ করুন",
     "call": "ফোন",
     "email": "ইমেইল",
@@ -39,9 +37,7 @@
     "details": "বিস্তারিত",
     "whatsapp": "হোয়াটসঅ্যাপ",
     "close": "বন্ধ করুন",
-    "open": "বড় ছবি দেখুন",
-    "heroContact": "যোগাযোগ করুন",
-    "heroAbout": "বিদ্যালয় সম্পর্কে জানুন"
+    "open": "বড় ছবি দেখুন"
   },
   "pages": {
     "about": "আমাদের পরিচিতি",
@@ -106,5 +102,41 @@
     "admission": "ভর্তি",
     "admission_form": "ভর্তি ফরম",
     "contact": "যোগাযোগ"
+  },
+  "home": {
+    "slides": "ছবির স্লাইড",
+    "pause": "স্লাইড থামান",
+    "play": "স্লাইড চালান",
+    "watch": "ভিডিও দেখুন",
+    "new": "নতুন",
+    "allNotices": "সব নোটিশ",
+    "readMessage": "বাণী পড়ুন",
+    "aboutMore": "বিদ্যালয় সম্পর্কে",
+    "allNews": "সব সংবাদ ও অনুষ্ঠান",
+    "eventDate": "অনুষ্ঠানের তারিখ",
+    "allClubs": "সব ক্লাব",
+    "allAchievements": "সব অর্জন দেখুন",
+    "allPhotos": "ছবিঘর দেখুন",
+    "batch": "ব্যাচ",
+    "allAlumni": "সকল প্রাক্তন শিক্ষার্থী"
+  },
+  "roles": {
+    "chairperson": "সভাপতি",
+    "principal": "প্রধান শিক্ষক",
+    "assistant_head": "সহকারী প্রধান শিক্ষক",
+    "governing_member": "পর্ষদ সদস্য",
+    "faculty": "শিক্ষক",
+    "staff": "কর্মচারী"
+  },
+  "categories": {
+    "general": "সাধারণ",
+    "academic": "একাডেমিক",
+    "cultural": "সাংস্কৃতিক"
+  },
+  "tiles": {
+    "admission": "ধাপ, যোগ্যতা, তারিখ ও ফরম",
+    "notices": "সর্বশেষ ঘোষণা",
+    "results": "প্রকাশিত ফলাফলের সারসংক্ষেপ",
+    "contact": "ফোন, ইমেইল ও ঠিকানা"
   }
 }

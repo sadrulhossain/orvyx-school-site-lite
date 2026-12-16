@@ -10,7 +10,7 @@ test('home loads with a heading, navigation and a visible hero image', async ({ 
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
   await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached()
 
-  const hero = page.locator('#hero img')
+  const hero = page.locator('#hero img').first()
   await expect(hero).toBeVisible()
   expect(await hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
 })

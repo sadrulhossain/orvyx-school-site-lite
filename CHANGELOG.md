@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase S3: home page with slider, notices, leadership messages, news, clubs, achievements, gallery, alumni and location.
 - Phase S2: blue school theme, self-hosted fonts, top bar, drop-down menu, footer, logo and brand script.
 - Phase S1: school content model with sample data in Bangla and English; Bangla is the default language.
 - Phase S0: cut from the Lite starter template; school kit identity, containers, ports and docs.

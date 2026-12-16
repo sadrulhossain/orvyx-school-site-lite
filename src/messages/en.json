@@ -30,8 +30,6 @@
     "sun": "Sunday"
   },
   "sections": {
-    "empty": "Nothing here yet.",
-    "readMore": "Learn more",
     "contactIntro": "Get in touch",
     "call": "Call",
     "email": "Email",
@@ -39,9 +37,7 @@
     "details": "Details",
     "whatsapp": "WhatsApp",
     "close": "Close",
-    "open": "View larger image",
-    "heroContact": "Contact us",
-    "heroAbout": "About our school"
+    "open": "View larger image"
   },
   "pages": {
     "about": "About us",
@@ -106,5 +102,41 @@
     "admission": "Admission",
     "admission_form": "Admission form",
     "contact": "Contact"
+  },
+  "home": {
+    "slides": "Photo slides",
+    "pause": "Pause slides",
+    "play": "Play slides",
+    "watch": "Watch the video",
+    "new": "New",
+    "allNotices": "All notices",
+    "readMessage": "Read the message",
+    "aboutMore": "About the school",
+    "allNews": "All news and events",
+    "eventDate": "Event date",
+    "allClubs": "All clubs",
+    "allAchievements": "See all achievements",
+    "allPhotos": "View the gallery",
+    "batch": "Batch",
+    "allAlumni": "All alumni"
+  },
+  "roles": {
+    "chairperson": "Chairperson",
+    "principal": "Principal",
+    "assistant_head": "Assistant head",
+    "governing_member": "Governing body member",
+    "faculty": "Faculty",
+    "staff": "Staff"
+  },
+  "categories": {
+    "general": "General",
+    "academic": "Academic",
+    "cultural": "Cultural"
+  },
+  "tiles": {
+    "admission": "Steps, eligibility, dates and the form",
+    "notices": "The latest announcements",
+    "results": "Published result summaries",
+    "contact": "Phone, email and address"
   }
 }
