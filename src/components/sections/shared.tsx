@@ -7,8 +7,6 @@ export interface Ctx {
   locale: string
   settings: Settings
   messages: Messages
-  /** On its own page the section title is the page's h1 instead of an h2. */
-  page?: boolean
 }
 
 export type SectionView = (props: { section: Section } & Ctx) => ReactNode
@@ -47,8 +45,7 @@ export function Silhouette({ className = 'size-20' }: { className?: string }) {
 }
 
 /** A section's full-width band with its centred heading, intro text and content. */
-export function Frame({ section, children, page = false, tone = 'plain' }: { section: Section; children?: ReactNode; page?: boolean; tone?: 'plain' | 'tint' | 'dark' }) {
-  const Heading = page ? 'h1' : 'h2'
+export function Frame({ section, children, tone = 'plain' }: { section: Section; children?: ReactNode; tone?: 'plain' | 'tint' | 'dark' }) {
   const tones = { plain: '', tint: 'bg-surface', dark: 'bg-night text-white' }
 
   return (
@@ -56,9 +53,9 @@ export function Frame({ section, children, page = false, tone = 'plain' }: { sec
       <div className={wrap}>
         <div className="mx-auto max-w-2xl text-center">
           <span aria-hidden="true" className="mx-auto mb-3 block h-1 w-12 bg-accent-400" />
-          <Heading id={`${section.key}-title`} className="font-display text-3xl font-bold text-balance sm:text-4xl">
+          <h2 id={`${section.key}-title`} className="font-display text-3xl font-bold text-balance sm:text-4xl">
             {section.title}
-          </Heading>
+          </h2>
           {section.content && <p className={`mt-3 text-lg whitespace-pre-line ${tone === 'dark' ? 'text-white/80' : 'text-ink-muted'}`}>{section.content}</p>}
         </div>
         {children && <div className="mt-8 sm:mt-10">{children}</div>}

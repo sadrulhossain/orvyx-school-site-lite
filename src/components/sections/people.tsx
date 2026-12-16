@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getContent, type Person } from '../../lib/content'
 import { formatNumber } from '../../lib/format'
-import { localePath } from '../../lib/i18n'
+import { getMessages, localePath } from '../../lib/i18n'
 import { Arrow, card, Frame, MoreLink, Silhouette, type SectionView } from './shared'
 
 /** Chairperson and principal as large cards, then the assistant heads in a grid; each links to the full message. */
@@ -34,14 +34,16 @@ export const Leadership: SectionView = ({ section, locale, messages }) => {
   )
 }
 
-export const Alumni: SectionView = ({ section, locale, messages }) => (
-  <Frame section={section}>
+export function AlumniCards({ locale, heading: Title = 'h3' }: { locale: string; heading?: 'h2' | 'h3' }) {
+  const messages = getMessages(locale)
+
+  return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {getContent(locale).alumni.map((a) => (
         <li key={a.slug} className={`${card} flex gap-4 p-4`}>
           <Silhouette />
           <div className="min-w-0">
-            <h3 className="font-bold">{a.name}</h3>
+            <Title className="text-base font-bold">{a.name}</Title>
             <p className="text-sm font-semibold text-brand-600">
               {messages.home.batch} {formatNumber(locale, a.batch)}
             </p>
@@ -51,6 +53,12 @@ export const Alumni: SectionView = ({ section, locale, messages }) => (
         </li>
       ))}
     </ul>
+  )
+}
+
+export const Alumni: SectionView = ({ section, locale, messages }) => (
+  <Frame section={section}>
+    <AlumniCards locale={locale} />
     <MoreLink href={localePath(locale, '/alumni/')}>{messages.home.allAlumni}</MoreLink>
   </Frame>
 )

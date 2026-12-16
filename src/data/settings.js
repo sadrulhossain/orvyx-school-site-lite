@@ -32,6 +32,8 @@ export default {
     youtube: 'https://school.example/youtube',
   },
   map_url: null,
+  // Embedded map on the contact page. Off by default: it loads the map provider's page (see docs/CUSTOMIZE.md).
+  map_frame: { visible: false, url: null },
   seo: {
     title: 'গ্রিনফিল্ড মডেল স্কুল | চরিত্র গঠনে শিক্ষা',
     title_2nd: 'Greenfield Model School | Learning with character',

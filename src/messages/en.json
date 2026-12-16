@@ -75,7 +75,25 @@
     "feeItem": "Item",
     "amount": "Amount",
     "faq": "Common questions",
-    "sampleFile": "Sample file, in English."
+    "sampleFile": "Sample file, in English.",
+    "notices": "Notice board",
+    "news": "News and events",
+    "results": "Results",
+    "clubs": "Clubs",
+    "achievements": "Achievements",
+    "alumni": "Alumni",
+    "all": "All",
+    "categories": "Categories",
+    "empty": "Nothing here yet.",
+    "honours": "Honours",
+    "honour": "Honour",
+    "resultsIntro": "Published result summaries, with totals for each class.",
+    "appeared": "Appeared",
+    "passed": "Passed",
+    "topGrade": "Top grade",
+    "activities": "Activities",
+    "videos": "Videos",
+    "photos": "photos"
   },
   "notFound": {
     "title": "Page not found",
@@ -163,7 +181,9 @@
   "categories": {
     "general": "General",
     "academic": "Academic",
-    "cultural": "Cultural"
+    "cultural": "Cultural",
+    "exam": "Examination",
+    "admission": "Admission"
   },
   "tiles": {
     "admission": "Steps, eligibility, dates and the form",

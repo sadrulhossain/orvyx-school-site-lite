@@ -12,6 +12,8 @@ export interface Settings {
   default_language: 'bn' | 'en'
   established: number | null
   school_code: string | null
+  /** An embedded map on /contact/, off by default (docs/CUSTOMIZE.md). */
+  map_frame: { visible: boolean; url: string | null }
   quick_actions: { notices: boolean; results: boolean; admission: boolean; admission_form: boolean; contact: boolean }
   /** The footer credit line. */
   credit: boolean
@@ -201,8 +203,5 @@ export interface Content {
   admission: Admission
   downloads: Download[]
 }
-
-/** Section keys that have a page of their own, and where it lives. */
-export const SECTION_PAGES: Record<string, string> = { about: '/about', gallery: '/gallery', location: '/contact' }
 
 export { getContent } from '../data/index.js'

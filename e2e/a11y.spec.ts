@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 // WCAG 2.1 A/AA scan of every public page in both languages, against the nginx preview of ./out (no screenshots).
-const paths = ['/', '/about/', '/about/governing-body/', '/about/recognition/', '/messages/', '/messages/principal/', '/faculty/', '/staff/', '/academic/', '/academic/primary/', '/academic/routines/', '/calendar/', '/syllabus/', '/admission/', '/gallery/', '/contact/', '/privacy/', '/terms/', '/missing-page/']
+const paths = ['/', '/about/', '/about/governing-body/', '/about/recognition/', '/messages/', '/messages/principal/', '/faculty/', '/staff/', '/academic/', '/academic/primary/', '/academic/routines/', '/calendar/', '/syllabus/', '/admission/', '/notices/', '/notices/exam/', '/notices/admission-open/', '/news/', '/news/cultural/', '/news/sports-day/', '/clubs/', '/clubs/science/', '/achievements/', '/results/', '/gallery/sports/', '/alumni/', '/gallery/', '/contact/', '/privacy/', '/terms/', '/missing-page/']
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 
 const summary = (violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations']) =>
@@ -22,8 +22,8 @@ for (const prefix of ['', '/en']) {
 }
 
 test('axe: gallery lightbox open', async ({ page }) => {
-  await page.goto('/gallery/')
-  await page.locator('#gallery button').first().click()
+  await page.goto('/gallery/sports/')
+  await page.locator('main button[aria-haspopup="dialog"]').first().click()
   await expect(page.locator('dialog')).toBeVisible()
 
   expect(summary((await new AxeBuilder({ page }).withTags(tags).analyze()).violations)).toEqual([])

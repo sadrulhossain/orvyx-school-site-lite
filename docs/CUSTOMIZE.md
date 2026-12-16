@@ -13,7 +13,7 @@ readable message if the data is invalid (`pnpm validate`, or the docker build).
 | `academics.js`, `results.js`, `admission.js`, `downloads.js` | Levels and calendar; result summaries; admission information; PDF files |
 | `gallery.js` | Albums (6 to 24 photos each) and video link cards |
 
-Several of these are not shown yet: their pages arrive in phase S5. Menu links to those pages give the 404 page until then.
+A notice stays marked New until you set `new: false`; `pnpm check-notices` lists the ones older than 30 days.
 
 ## Logo
 The only logo file is `content/brand/logo.png`: square, 512 x 512 pixels, transparent background. To use a school's logo:
@@ -34,6 +34,11 @@ Fonts (Inter for Latin, Noto Sans Bengali for Bangla) are served from `public/fo
 Put the school's PDFs in `public/downloads/` under the same file names, then set `size` and `date` in `src/data/downloads.js`.
 To recreate the English samples, delete a file and run `node scripts/make-downloads.js` (`pnpm downloads`) in the node container;
 it never overwrites an existing file.
+
+## Embedded map (off by default)
+The contact page links to the map. To embed one as well, set `map_frame: { visible: true, url: '...' }` in `settings.js` with the
+provider's embed address, and allow that host by adding `frame-src https://<host>;` to the Content-Security-Policy in
+`public/_headers`, `public/.htaccess` and `docker/nginx/templates/default.conf.template`. The page then loads a third party.
 
 ## Second language
 Every translatable field has a default key and a `_2nd` key (`title`, `title_2nd`). An empty `_2nd` falls back to the default text.

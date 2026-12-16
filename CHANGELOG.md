@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase S5: notices, news, clubs, achievements, results, gallery albums, alumni and contact pages; stale New flag check.
 - Phase S4: about, people, academic and admission pages in both languages, and sample PDF downloads.
 - Phase S3: home page with slider, notices, leadership messages, news, clubs, achievements, gallery, alumni and location.
 - Phase S2: blue school theme, self-hosted fonts, top bar, drop-down menu, footer, logo and brand script.

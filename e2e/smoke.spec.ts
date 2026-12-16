@@ -39,8 +39,8 @@ test('404 in both languages', async ({ page }) => {
 })
 
 test('gallery lightbox opens and closes', async ({ page }) => {
-  await page.goto('/gallery/')
-  await page.locator('#gallery button').first().click()
+  await page.goto('/gallery/sports/')
+  await page.locator('main button[aria-haspopup="dialog"]').first().click()
   const dialog = page.locator('dialog')
   await expect(dialog).toBeVisible()
   await page.getByRole('button', { name: 'বন্ধ করুন' }).click()

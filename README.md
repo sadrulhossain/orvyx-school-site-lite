@@ -5,7 +5,7 @@ A static, two-language school website kit: one Next.js 16 site, no backend, no d
 optional second language (English).
 
 Status: in development ([docs/PHASES.md](docs/PHASES.md)). Bangla is served at the root and English under `/en/`.
-Notices, news, clubs, achievements, results and alumni pages arrive in phase S5.
+All pages are in place; real placeholder pictures arrive in phase S6.
 
 ## Quick start (Docker, no local Node needed)
 ```sh
@@ -21,7 +21,7 @@ docker compose --profile build --profile preview --profile e2e down --remove-orp
 1. Change the content in `src/data/` and put pictures in `content/images/` ([docs/CUSTOMIZE.md](docs/CUSTOMIZE.md)).
 2. `docker compose run --rm --no-deps build`, then upload `./out` ([docs/DEPLOY.md](docs/DEPLOY.md)).
 3. Checks (browser tests need the preview up):
-   - data and scripts: `node scripts/validate-data.js`, `node --test scripts/*.test.js`, `node scripts/check-floors.mjs`
+   - data and scripts: `node scripts/validate-data.js`, `node --test scripts/*.test.js`, `node scripts/check-floors.mjs`, `node scripts/check-notices.js` (warns only)
    - types and audit: `docker compose run --rm --no-deps node sh -c 'corepack enable && pnpm install --frozen-lockfile && pnpm typecheck'` (same pattern for `pnpm audit --prod`)
    - browser and accessibility: `docker compose --profile e2e run --rm --no-deps e2e npx playwright test`
    - Lighthouse: `docker compose --profile e2e run --rm --no-deps e2e sh scripts/lighthouse.sh`
