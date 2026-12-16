@@ -1,5 +1,5 @@
 #!/bin/sh
-# Next dev server on LITE_DEV_PORT.
+# Next dev server on SCHOOL_DEV_PORT.
 set -eu
 cd /app
 corepack enable

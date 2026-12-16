@@ -1,14 +1,18 @@
-# gd-business-site-lite-starter
+# orvyx-school-site-lite
 
-A small business website: one Next.js 16 site, no backend, no database. Content lives in `src/data/*.js`; the build
-produces plain files in `./out` that any static host can serve. English plus an optional second language (Bengali in the sample).
+A static, two-language school website kit: one Next.js 16 site, no backend, no database. Content lives in
+`src/data/*.js`; the build produces plain files in `./out` that any static host can serve. English plus an optional
+second language (Bangla).
+
+Status: in development ([docs/PHASES.md](docs/PHASES.md)). Until phase S1, pages still show the template's sample content.
 
 ## Quick start (Docker, no local Node needed)
 ```sh
-cp .env.example .env                                   # first time only, change the placeholders
-docker compose up -d --build node                      # dev server with live reload: http://127.0.0.1:28310
+cp .env.example .env                                   # first time only
+sh scripts/check-ports.sh                              # ports 28410 and 28490 must be free
+docker compose up -d --build node                      # dev server with live reload: http://127.0.0.1:28410
 docker compose run --rm --no-deps build                # validate data, optimise images, static export into ./out
-docker compose --profile preview up -d --build nginx   # nginx on ./out: http://127.0.0.1:28390
+docker compose --profile preview up -d --build nginx   # nginx on ./out: http://127.0.0.1:28490
 docker compose --profile build --profile preview --profile e2e down --remove-orphans   # stop everything
 ```
 
@@ -23,6 +27,6 @@ docker compose --profile build --profile preview --profile e2e down --remove-orp
    - image scan: Trivy (version pinned in `.env`) on the node and nginx images
 
 ## Docs
-[CUSTOMIZE](docs/CUSTOMIZE.md) · [DEPLOY](docs/DEPLOY.md) · [CLIENT_HANDOVER](docs/CLIENT_HANDOVER.md) ·
-[UPGRADE](docs/UPGRADE.md) · [VERSIONS](docs/VERSIONS.md) · [SYNC](docs/SYNC.md) · [PHASES](docs/PHASES.md) ·
-[CHANGELOG](CHANGELOG.md) · rules for AI-assisted work: [CLAUDE.md](CLAUDE.md)
+[CUSTOMIZE](docs/CUSTOMIZE.md) · [DEPLOY](docs/DEPLOY.md) · [HANDOVER](docs/CLIENT_HANDOVER.md) ·
+[UPGRADE](docs/UPGRADE.md) · [VERSIONS](docs/VERSIONS.md) · [SYNC](docs/SYNC.md) · [TERMS](docs/TERMS.md) ·
+[PHASES](docs/PHASES.md) · [CHANGELOG](CHANGELOG.md) · rules for AI-assisted work: [CLAUDE.md](CLAUDE.md)

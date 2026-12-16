@@ -1,5 +1,5 @@
 {
-  "name": "gd-business-site-lite-starter",
+  "name": "orvyx-school-site-lite",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.18.0",
@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node scripts/images.js && next dev --hostname 0.0.0.0 --port ${LITE_DEV_PORT:-28310}",
+    "dev": "node scripts/images.js && next dev --hostname 0.0.0.0 --port ${SCHOOL_DEV_PORT:-28410}",
     "images": "node scripts/images.js",
     "validate": "node scripts/validate-data.js",
     "test:data": "node --test scripts/*.test.js",

@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
 /** Browser tests against the nginx preview of ./out (build, then start the nginx preview). */
-const origin = process.env.E2E_PORTAL_ORIGIN ?? 'http://127.0.0.1:28390'
+const origin = process.env.E2E_PORTAL_ORIGIN ?? 'http://127.0.0.1:28490'
 
 export default defineConfig({
   testDir: 'e2e',

@@ -1,6 +1,6 @@
 # Versions
 
-Rebuilt from the template's docs/VERSIONS.md; floors re-verified 2026-11-14 (phase L7: pnpm audit clean, Trivy clean, npm latest compared). Pin = what we build against. Floor = minimum safe version (never go below).
+Carried over from the template; floors re-verified 2026-11-14 (phase L7: pnpm audit clean, Trivy clean, npm latest compared). Pin = what we build against. Floor = minimum safe version (never go below).
 Dependencies not listed here must not be added (CLAUDE.md rule 2).
 
 | Component | Pin | Floor | Source | Date | Docker Hub |

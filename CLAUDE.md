@@ -1,7 +1,7 @@
-# gd-business-site-lite-starter
+# orvyx-school-site-lite
 
-Lite business site starter: one Next.js site at the repo root, no backend, no database. Cloned from
-gd-business-site-boilerplate (see docs/SYNC.md).
+Static, two-language school website kit: one Next.js site at the repo root, no backend, no database. It carries a dummy
+school identity that is replaced for each school. Cut from the Lite starter template (see docs/SYNC.md).
 
 ## Stack
 - Node 24 (patched tag), Next.js 16 App Router, static export only (`output: export`, no server, no middleware), React 19, Tailwind 4, TypeScript, pnpm (single package, no workspace)
@@ -15,12 +15,19 @@ gd-business-site-boilerplate (see docs/SYNC.md).
 - `public/`, `e2e/`, `docker/` (node dev script, nginx preview), `scripts/`, `docs/`
 
 ## Docker and env
-- Containers: `gd-business-site-lite-starter-<tech>` (node, build, nginx), via COMPOSE_PROJECT_NAME
+- Containers: `school-site-lite-<tech>` (node, build, nginx, e2e), via COMPOSE_PROJECT_NAME
 - Root `.env` (from `.env.example`) holds Docker and shared settings only; no app secrets in it beyond placeholders
-- Ports, env-configured: LITE_DEV_PORT=28310 (Next dev), LITE_PREVIEW_PORT=28390 (nginx preview of ./out); both bound to 127.0.0.1
+- Ports, env-configured: SCHOOL_DEV_PORT=28410 (Next dev), SCHOOL_PREVIEW_PORT=28490 (nginx preview of ./out); both bound to 127.0.0.1; check with `sh scripts/check-ports.sh`
 
 ## Commands (docker compose, no Makefile; see README)
 - Dev server: `docker compose up -d --build node`; build: `docker compose run --rm --no-deps build`; preview: `docker compose --profile preview up -d --build nginx`; e2e and Lighthouse via the `e2e` profile (preview up); other checks listed in README
+- Where a phase prompt says `make check`, run every check listed in README
+
+## Data and content rules
+- Sample data only. No real school, staff or student data in any folder where an AI tool runs; blank forms only.
+- Every name, address, phone and figure is invented and marked sample. No text, name, number, image, file, logo or code is copied from any website.
+- People portraits are generated silhouettes, never photographs. Public notices may name staff, never students; result tables hold totals only.
+- Nothing is sent to an outside service. The built site makes no request to a third-party host. No forms, no server features.
 
 ## Rules
 1) One phase at a time; read only this file, the phase row in docs/PHASES.md and the files it names.
@@ -28,14 +35,15 @@ gd-business-site-boilerplate (see docs/SYNC.md).
 3) Token saving: use quiet flags and `| tail -n 20`; never paste logs back; no screenshots unless the phase says so.
 4) Run targeted checks while working; run every README check once at the end of a phase.
 5) Sync with the template only by copying theme tokens and shared components (docs/SYNC.md).
-6) Finish: tick the phase in docs/PHASES.md, commit, reply in 8 lines or fewer (done, deviations, decisions needed),
+6) Wording: follow docs/TERMS.md.
+7) Finish: tick the phase in docs/PHASES.md, commit, reply in 8 lines or fewer (done, deviations, decisions needed),
    then STOP and wait for approval.
 
 ## Branches
 - Feature branch per phase, cut from the updated `main`: `feature/phase-<phase no.>-<task name>`, lower-case, hyphenated
-  (for example `feature/phase-l2-static-export`).
+  (for example `feature/phase-s1-content-model`).
 
 ## Commits
-- Plain messages: `phase LN: title` (for example `phase L0: clone and trim`).
+- Plain messages: `phase SN: title` (for example `phase S0: clone and identity`).
 - Never add any Claude signature, Co-Authored-By trailer, "Generated with" line, session link or attribution to
   commit messages, PR text, code, comments or files.

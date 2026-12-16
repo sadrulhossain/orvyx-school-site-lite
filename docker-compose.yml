@@ -24,14 +24,14 @@ services:
       - COREPACK_ENABLE_DOWNLOAD_PROMPT=0
       - PNPM_STORE_DIR=/app/node_modules/.pnpm-store
       - APP_DOMAIN=${APP_DOMAIN}
-      - LITE_DEV_PORT=${LITE_DEV_PORT}
+      - SCHOOL_DEV_PORT=${SCHOOL_DEV_PORT}
       - LOCALE_DEFAULT=${LOCALE_DEFAULT}
       - LOCALE_SUPPORTED=${LOCALE_SUPPORTED}
-      - SITE_URL=${SITE_URL:-http://127.0.0.1:${LITE_PREVIEW_PORT}}
+      - SITE_URL=${SITE_URL:-http://127.0.0.1:${SCHOOL_PREVIEW_PORT}}
     ports:
-      - "127.0.0.1:${LITE_DEV_PORT}:${LITE_DEV_PORT}"
+      - "127.0.0.1:${SCHOOL_DEV_PORT}:${SCHOOL_DEV_PORT}"
     healthcheck:
-      test: ["CMD-SHELL", "nc -z 127.0.0.1 $$LITE_DEV_PORT"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 $$SCHOOL_DEV_PORT"]
       interval: 5s
       timeout: 5s
       retries: 60
@@ -51,7 +51,7 @@ services:
       - PNPM_STORE_DIR=/app/node_modules/.pnpm-store
       - LOCALE_DEFAULT=${LOCALE_DEFAULT}
       - LOCALE_SUPPORTED=${LOCALE_SUPPORTED}
-      - SITE_URL=${SITE_URL:-http://127.0.0.1:${LITE_PREVIEW_PORT}}
+      - SITE_URL=${SITE_URL:-http://127.0.0.1:${SCHOOL_PREVIEW_PORT}}
 
   # e2e / lighthouse: browser tests and Lighthouse against the preview (the nginx service must be up).
   e2e:
@@ -77,7 +77,7 @@ services:
     profiles: ["preview"]
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${LITE_PREVIEW_PORT}:80"
+      - "127.0.0.1:${SCHOOL_PREVIEW_PORT}:80"
     volumes:
       - ./docker/nginx/templates:/etc/nginx/templates:ro
       - ./docker/nginx/snippets:/etc/nginx/snippets:ro
