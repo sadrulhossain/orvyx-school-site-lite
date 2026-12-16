@@ -3,7 +3,7 @@ import { withBase } from '../lib/base'
 
 interface ImgProps {
   image: Media
-  /** Empty unless given: pictures are decorative by default. */
+  /** Overrides the picture's own description (src/data/images.js). */
   alt?: string
   className?: string
   /** What the browser picks from srcset: the display width of the image. */
@@ -17,7 +17,7 @@ interface ImgProps {
  * intrinsic width and height (no layout shift). Never next/image: under `output: 'export'` it points at /_next/image,
  * which does not exist on a static host.
  */
-export function Img({ image, alt = '', className, sizes = '(min-width: 768px) 33vw, 100vw', priority = false }: ImgProps) {
+export function Img({ image, alt = image.alt, className, sizes = '(min-width: 768px) 33vw, 100vw', priority = false }: ImgProps) {
   const srcSet = Object.entries(image.webp)
     .map(([width, url]) => `${withBase(url)} ${width}w`)
     .join(', ')

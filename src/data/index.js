@@ -11,6 +11,7 @@ import alumni from './alumni.js'
 import clubs from './clubs.js'
 import downloads from './downloads.js'
 import gallery from './gallery.js'
+import images from './images.js'
 import navigation from './navigation.js'
 import news from './news.js'
 import notices from './notices.js'
@@ -20,7 +21,7 @@ import sections from './sections.js'
 import settings from './settings.js'
 import slides from './slides.js'
 
-const data = parseContent({ settings, sections, navigation, slides, notices, news, people, about, clubs, achievements, academics, results, gallery, alumni, admission, downloads })
+const data = parseContent({ settings, sections, navigation, slides, notices, news, people, about, clubs, achievements, academics, results, gallery, alumni, admission, downloads, images })
 
 /**
  * Picks `x_2nd` over `x` for the second locale when it is non-empty; otherwise the default text stays. `_2nd` keys are dropped.
@@ -58,16 +59,17 @@ function entry(name) {
   return found
 }
 
-/** The Media the views take: plain src, WebP widths for srcset and the intrinsic size. */
-const media = (/** @type {string | null} */ name) => {
+/**
+ * The Media the views take: plain src, WebP widths for srcset, the intrinsic size and the alt text from images.js.
+ * @param {string | null} name
+ * @param {Map<string, string>} alts
+ */
+const media = (name, alts) => {
   if (!name) return null
   const { src, width, height, variants } = entry(name)
 
-  return { url: src, webp: variants, width, height }
+  return { url: src, webp: variants, width, height, alt: alts.get(name) ?? '' }
 }
-
-/** @param {any} row */
-const withImage = (row) => ({ ...row, image: media(row.image) })
 
 /**
  * @param {string} locale
@@ -76,11 +78,15 @@ const withImage = (row) => ({ ...row, image: media(row.image) })
 export function getContent(locale) {
   const l = /** @type {any} */ (localize(data, locale === secondLocale))
 
+  const alts = new Map(l.images.map((/** @type {any} */ i) => [i.file, i.alt]))
+  /** @param {any} row */
+  const withImage = (row) => ({ ...row, image: media(row.image, alts) })
+
   return {
     ...l,
     // Visible sections in display order.
     sections: l.sections
-      .map((/** @type {any} */ s, /** @type {number} */ i) => ({ id: i + 1, key: s.key, title: s.heading, content: s.text ?? null, image: media(s.image), sort_order: s.order, is_visible: s.visible }))
+      .map((/** @type {any} */ s, /** @type {number} */ i) => ({ id: i + 1, key: s.key, title: s.heading, content: s.text ?? null, image: media(s.image, alts), sort_order: s.order, is_visible: s.visible }))
       .filter((/** @type {any} */ s) => s.is_visible)
       .sort((/** @type {any} */ a, /** @type {any} */ b) => a.sort_order - b.sort_order),
     slides: l.slides.map(withImage),
@@ -88,7 +94,7 @@ export function getContent(locale) {
     clubs: l.clubs.map(withImage),
     gallery: {
       albums: l.gallery.albums.map((/** @type {any} */ a) => ({ ...a, photos: a.photos.map(withImage) })),
-      videos: l.gallery.videos.map((/** @type {any} */ v) => ({ ...v, poster: media(v.poster) })),
+      videos: l.gallery.videos.map((/** @type {any} */ v) => ({ ...v, poster: media(v.poster, alts) })),
     },
   }
 }

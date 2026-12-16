@@ -6,6 +6,8 @@ export interface Media {
   webp: Record<string, string>
   width: number
   height: number
+  /** Description from src/data/images.js, in the page language. */
+  alt: string
 }
 
 export interface Settings {

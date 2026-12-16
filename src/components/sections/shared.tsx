@@ -1,3 +1,5 @@
+import { withBase } from '../../lib/base'
+import { getMessages } from '../../lib/i18n'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Section, Settings } from '../../lib/content'
@@ -34,13 +36,11 @@ export function MoreLink({ href, children }: { href: string; children: ReactNode
   )
 }
 
-/** Stands in for a portrait until the generated avatars of phase S6. */
-export function Silhouette({ className = 'size-20' }: { className?: string }) {
+/** A generated silhouette (scripts/avatars.js), never a photograph. */
+export function Avatar({ person, locale, className = 'size-20' }: { person: { avatar: string; name: string }; locale: string; className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" className={`shrink-0 rounded-md bg-brand-100 text-brand-400 ${className}`} fill="currentColor">
-      <circle cx="32" cy="24" r="12" />
-      <path d="M10 64c2-16 11-23 22-23s20 7 22 23z" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- next/image cannot be used in a static export.
+    <img src={withBase(`/avatars/${person.avatar}.svg`)} width={256} height={256} alt={`${getMessages(locale).pages.portrait}: ${person.name}`} loading="lazy" className={`shrink-0 rounded-md ${className}`} />
   )
 }
 

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getContent, type Person } from '../../lib/content'
 import { getMessages, localePath } from '../../lib/i18n'
-import { card, Silhouette } from '../sections/shared'
+import { card, Avatar } from '../sections/shared'
 import { Block, PageFrame } from './shared'
 
 const ordered = (locale: string, roles: Person['role'][]) =>
@@ -20,7 +20,7 @@ export function MessagesPage({ locale }: { locale: string }) {
       <ul className="space-y-4">
         {messageAuthors(locale).map((p) => (
           <li key={p.slug} className={`${card} flex flex-col gap-4 p-5 sm:flex-row`}>
-            <Silhouette />
+            <Avatar person={p} locale={locale} />
             <div>
               <p className="text-sm font-semibold text-brand-600">{messages.roles[p.role]}</p>
               <h2 className="text-xl font-bold">{p.name}</h2>
@@ -45,7 +45,7 @@ export function MessagePage({ locale, slug }: { locale: string; slug: string }) 
   return (
     <PageFrame locale={locale} title={person.name} intro={[messages.roles[person.role], person.department].filter(Boolean).join(' · ')} trail={[{ label: messages.pages.messages, path: '/messages/' }, { label: person.name }]}>
       <div className="flex flex-col gap-6 sm:flex-row">
-        <Silhouette className="size-40" />
+        <Avatar person={person} locale={locale} className="size-40" />
         <div className="space-y-4 text-lg">
           <p className="font-semibold">{person.short}</p>
           <p className="whitespace-pre-line">{person.message}</p>
@@ -71,7 +71,7 @@ export function DirectoryPage({ locale, role }: { locale: string; role: 'faculty
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {people.map((p) => (
               <li key={p.slug} className={`${card} flex items-center gap-4 p-4`}>
-                <Silhouette className="size-16" />
+                <Avatar person={p} locale={locale} className="size-16" />
                 <div>
                   <h3 className="font-bold">{p.name}</h3>
                   <p className="text-sm text-ink-muted">{messages.roles[p.role]}</p>

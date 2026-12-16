@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { getContent, type Person } from '../../lib/content'
 import { formatNumber } from '../../lib/format'
 import { getMessages, localePath } from '../../lib/i18n'
-import { Arrow, card, Frame, MoreLink, Silhouette, type SectionView } from './shared'
+import { Arrow, card, Frame, MoreLink, Avatar, type SectionView } from './shared'
 
 /** Chairperson and principal as large cards, then the assistant heads in a grid; each links to the full message. */
 export const Leadership: SectionView = ({ section, locale, messages }) => {
@@ -12,7 +12,7 @@ export const Leadership: SectionView = ({ section, locale, messages }) => {
 
   const message = (p: Person, large: boolean) => (
     <li key={p.slug} className={`${card} flex gap-4 p-5 ${large ? 'flex-col sm:flex-row' : 'flex-col'}`}>
-      <Silhouette className={large ? 'size-28' : 'size-16'} />
+      <Avatar person={p} locale={locale} className={large ? 'size-28' : 'size-16'} />
       <div className="min-w-0">
         <p className="text-sm font-semibold text-brand-600">{messages.roles[p.role]}</p>
         <h3 className="text-xl font-bold">{p.name}</h3>
@@ -41,7 +41,7 @@ export function AlumniCards({ locale, heading: Title = 'h3' }: { locale: string;
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {getContent(locale).alumni.map((a) => (
         <li key={a.slug} className={`${card} flex gap-4 p-4`}>
-          <Silhouette />
+          <Avatar person={a} locale={locale} />
           <div className="min-w-0">
             <Title className="text-base font-bold">{a.name}</Title>
             <p className="text-sm font-semibold text-brand-600">

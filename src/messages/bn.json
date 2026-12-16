@@ -93,7 +93,8 @@
     "topGrade": "সর্বোচ্চ গ্রেড",
     "activities": "কার্যক্রম",
     "videos": "ভিডিও",
-    "photos": "টি ছবি"
+    "photos": "টি ছবি",
+    "portrait": "প্রতীকী ছবি"
   },
   "notFound": {
     "title": "পাতাটি পাওয়া যায়নি",

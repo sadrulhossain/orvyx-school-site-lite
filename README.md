@@ -5,7 +5,7 @@ A static, two-language school website kit: one Next.js 16 site, no backend, no d
 optional second language (English).
 
 Status: in development ([docs/PHASES.md](docs/PHASES.md)). Bangla is served at the root and English under `/en/`.
-All pages are in place; real placeholder pictures arrive in phase S6.
+All pages are in place, with CC0 placeholder photos (docs/IMAGES.md) and drawn silhouette portraits. See docs/REPLACE_BEFORE_DELIVERY.md.
 
 ## Quick start (Docker, no local Node needed)
 ```sh
