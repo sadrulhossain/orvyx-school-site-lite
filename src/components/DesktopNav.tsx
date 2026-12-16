@@ -33,7 +33,11 @@ export function DesktopNav({ label, home, groups }: { label: string; home: { lab
       document.removeEventListener('pointerdown', onPointer)
     }
   })
+  // Only on a change of page: a menu opened before the script started stays open.
+  const shown = useRef(pathname)
   useEffect(() => {
+    if (shown.current === pathname) return
+    shown.current = pathname
     close()
   }, [pathname])
 

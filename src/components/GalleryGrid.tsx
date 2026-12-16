@@ -8,7 +8,7 @@ import { Img } from './Img'
  * Gallery grid with a native <dialog> lightbox: a thumbnail opens the picture larger (Esc, the close button or a click
  * outside closes it). Items without an image show their caption only. No library.
  */
-export function GalleryGrid({ items, labels }: { items: GalleryItem[]; labels: { open: string; close: string } }) {
+export function GalleryGrid({ items, labels, columns = 3 }: { items: GalleryItem[]; labels: { open: string; close: string }; columns?: 3 | 4 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [active, setActive] = useState<GalleryItem | null>(null)
 
@@ -19,7 +19,7 @@ export function GalleryGrid({ items, labels }: { items: GalleryItem[]; labels: {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+      <ul className={`grid grid-cols-2 gap-3 sm:gap-5 ${columns === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
         {items.map((g) => (
           <li key={g.id}>
             <figure className="group overflow-hidden rounded-lg border border-line bg-surface shadow-soft">

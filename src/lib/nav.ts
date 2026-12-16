@@ -28,7 +28,7 @@ const SECTION_OF: [string, string][] = [
   ['/contact/', 'location'],
 ]
 
-function isOffered(content: Content, path: string): boolean {
+export function isOffered(content: Content, path: string): boolean {
   const section = SECTION_OF.find(([prefix]) => path.startsWith(prefix))?.[1]
 
   return !section || content.sections.some((s) => s.key === section)

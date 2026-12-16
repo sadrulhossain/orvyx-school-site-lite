@@ -13,7 +13,7 @@ readable message if the data is invalid (`pnpm validate`, or the docker build).
 | `academics.js`, `results.js`, `admission.js`, `downloads.js` | Levels and calendar; result summaries; admission information; PDF files |
 | `gallery.js` | Albums (6 to 24 photos each) and video link cards |
 
-Several of these are not shown yet: their pages arrive in phases S3 to S5. Menu links to those pages give the 404 page until then.
+Several of these are not shown yet: their pages arrive in phases S4 and S5. Menu links to those pages give the 404 page until then.
 
 ## Logo
 The only logo file is `content/brand/logo.png`: square, 512 x 512 pixels, transparent background. To use a school's logo:

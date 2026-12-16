@@ -1,7 +1,8 @@
 import type { Settings } from '../lib/content'
 import type { Messages } from '../lib/i18n'
 
-const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
+// The school week starts on Sunday.
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const
 
 /** Opening hours as a definition list; renders nothing when settings have none. Used by the footer and the contact page. */
 export function HoursList({ settings, messages, className = 'text-ink-muted' }: { settings: Settings; messages: Messages; className?: string }) {
