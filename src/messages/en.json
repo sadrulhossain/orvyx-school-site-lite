@@ -4,12 +4,7 @@
     "home": "Home",
     "skip": "Skip to content",
     "contact": "Contact",
-    "explore": "Explore",
-    "labels": {
-      "about": "About",
-      "gallery": "Gallery",
-      "location": "Contact"
-    }
+    "menu": "Menu"
   },
   "language": {
     "label": "Language"
@@ -23,7 +18,7 @@
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "legal": "Legal",
-    "links": "Important links"
+    "links": "Quick links"
   },
   "days": {
     "mon": "Monday",
@@ -104,5 +99,12 @@
     "details": "Our details",
     "hours": "Office hours",
     "map": "Open in maps"
+  },
+  "quick": {
+    "notices": "Notices",
+    "results": "Results",
+    "admission": "Admission",
+    "admission_form": "Admission form",
+    "contact": "Contact"
   }
 }

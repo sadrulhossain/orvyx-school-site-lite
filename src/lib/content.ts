@@ -17,14 +17,14 @@ export interface Settings {
   credit: boolean
   site_name: string
   tagline: string | null
-  logo: string | null
-  favicon: string | null
+  /** Source file of the logo (scripts/brand.js). Views use the files in public/brand. */
+  logo: string
   address: string | null
   phone: string | null
   whatsapp: string | null
   email: string | null
   map_url: string | null
-  seo: { title: string; description: string; og_image: string | null }
+  seo: { title: string; description: string }
   /** Which contact methods are shown. */
   contact: { call: boolean; whatsapp: boolean; email: boolean; hours: boolean; map: boolean }
   hours: Record<string, { open: string | null; close: string | null; closed: boolean }> | null
@@ -201,7 +201,7 @@ export interface Content {
   downloads: Download[]
 }
 
-/** Section keys that have a page of their own, and where it lives. The header links only to these until phase S2. */
+/** Section keys that have a page of their own, and where it lives. */
 export const SECTION_PAGES: Record<string, string> = { about: '/about', gallery: '/gallery', location: '/contact' }
 
 export { getContent } from '../data/index.js'

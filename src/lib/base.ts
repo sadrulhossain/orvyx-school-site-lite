@@ -5,3 +5,6 @@
 export const basePath: string = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 export const withBase = (path: string): string => (path.startsWith('/') ? `${basePath}${path}` : path)
+
+/** Files scripts/brand.js writes from content/brand/logo.png. */
+export const BRAND = { logo: '/brand/logo-header.png', favicon: '/brand/favicon.png', touch: '/brand/apple-touch-icon.png', share: '/brand/share.png' }

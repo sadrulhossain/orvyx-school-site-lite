@@ -15,7 +15,7 @@ function checkImages(value, where) {
   if (Array.isArray(value)) return value.forEach((item, i) => checkImages(item, `${where}.${i}`))
   if (!value || typeof value !== 'object') return
   for (const [key, item] of Object.entries(value)) {
-    if (['image', 'logo', 'favicon', 'og_image', 'poster'].includes(key) && typeof item === 'string') {
+    if (['image', 'poster'].includes(key) && typeof item === 'string') {
       if (!existsSync(join(images, item))) problems.push(`${where}.${key}: image "${item}" not found in content/images`)
     } else checkImages(item, `${where}.${key}`)
   }

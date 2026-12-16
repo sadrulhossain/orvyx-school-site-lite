@@ -18,7 +18,7 @@ test('a bad fixture fails and names the bad paths', () => {
   assert.match(result.stderr, /settings\.default_language/)
   assert.match(result.stderr, /settings\.site_name/)
   assert.match(result.stderr, /settings\.email/)
-  assert.match(result.stderr, /settings\.logo: image "missing-logo\.png" not found/)
+  assert.match(result.stderr, /settings\.logo/)
   assert.match(result.stderr, /sections: duplicate section key/)
   assert.match(result.stderr, /notices: missing file notices\.js/)
 })

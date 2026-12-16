@@ -17,10 +17,10 @@ interface Ctx {
 type SectionView = (props: { section: Section } & Ctx) => ReactNode | Promise<ReactNode>
 
 const wrap = 'mx-auto w-[92%] max-w-7xl py-12 sm:py-16 lg:py-20'
-const btnPrimary = 'inline-flex items-center justify-center rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift'
+const btnPrimary = 'inline-flex items-center justify-center rounded-button bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift'
 
-const heroPrimary = 'inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 font-semibold text-brand-800 shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-50'
-const heroGhost = 'inline-flex items-center justify-center rounded-full border-2 border-white/70 px-7 py-3.5 font-semibold text-white transition hover:bg-white/15'
+const heroPrimary = 'inline-flex items-center justify-center rounded-button bg-white px-7 py-3.5 font-semibold text-brand-800 shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-50'
+const heroGhost = 'inline-flex items-center justify-center rounded-button border-2 border-white/70 px-7 py-3.5 font-semibold text-white transition hover:bg-white/15'
 
 function Arrow() {
   return (

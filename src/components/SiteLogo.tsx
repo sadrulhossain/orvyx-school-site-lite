@@ -1,27 +1,30 @@
+import { BRAND, withBase } from '../lib/base'
 
-/** The built-in mark; replace it (and public/icon.svg) with the school's logo. */
-export function DefaultMark({ className = 'size-9' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#34d399" />
-          <stop offset="1" stopColor="#047857" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="16" fill="url(#mark-g)" />
-      <path d="M20 44V20h14a8 8 0 0 1 0 16H28" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="46" cy="46" r="5" fill="#fbbf24" />
-    </svg>
-  )
+interface SiteLogoProps {
+  name: string
+  /** The school name in the other language, shown under the first. */
+  otherName?: string | null
+  otherLang?: string
+  /** For the dark footer. */
+  dark?: boolean
 }
 
-/** Logo next to the site name. `dark` is for use on the dark footer. */
-export function SiteLogo({ settings, dark = false }: { settings: { site_name: string }; dark?: boolean }) {
+/** The logo (scripts/brand.js) next to the school name in both languages. */
+export function SiteLogo({ name, otherName, otherLang, dark = false }: SiteLogoProps) {
   return (
     <span className="inline-flex items-center gap-3">
-      <DefaultMark />
-      <span className={`font-display text-lg font-bold tracking-tight ${dark ? 'text-white' : 'text-ink'}`}>{settings.site_name}</span>
+      <span className={`shrink-0 ${dark ? 'rounded-md bg-white p-1' : ''}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- next/image cannot be used in a static export. */}
+        <img src={withBase(BRAND.logo)} width={96} height={96} alt="" className="size-12 sm:size-14" />
+      </span>
+      <span className="leading-tight">
+        <span className={`block font-display text-lg font-bold sm:text-2xl ${dark ? 'text-white' : 'text-brand-800'}`}>{name}</span>
+        {otherName && (
+          <span lang={otherLang} className={`block text-sm sm:text-base ${dark ? 'text-white/75' : 'text-ink-muted'}`}>
+            {otherName}
+          </span>
+        )}
+      </span>
     </span>
   )
 }

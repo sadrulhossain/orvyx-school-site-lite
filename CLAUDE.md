@@ -13,6 +13,7 @@ school identity that is replaced for each school. Cut from the Lite starter temp
 - Second-locale route files are named `*.l2.tsx` (see next.config.mjs): they are pages only when LOCALE_SUPPORTED has a second code, so a one-language site generates no second routes
 - Bangla is the default language (`settings.default_language`): `x` fields are Bangla, `x_2nd` English
 - `src/components`, `src/lib`, `src/messages`, `src/styles` (theme tokens)
+- Logo: only `content/brand/logo.png`; `pnpm brand` writes `public/brand/` from it
 - `public/`, `e2e/`, `docker/` (node dev script, nginx preview), `scripts/`, `docs/`
 
 ## Docker and env

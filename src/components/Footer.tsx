@@ -1,31 +1,52 @@
-import type { Section, Settings } from '../lib/content'
 import Link from 'next/link'
 import { contactMethods } from '../lib/contact'
-import { localePath, type Messages } from '../lib/i18n'
-import { navItems } from '../lib/nav'
+import { getContent } from '../lib/content'
+import { getMessages, localePath, locales } from '../lib/i18n'
+import { quickLinks } from '../lib/nav'
 import { SiteLogo } from './SiteLogo'
 import { SocialIcon } from './SocialIcon'
 
 const SOCIAL: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', x: 'X', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok', whatsapp: 'WhatsApp' }
 
-/** Dark footer: brand, contact with social links, and important links, all from public settings. */
-export function Footer({ locale, settings, sections, messages }: { locale: string; settings: Settings; sections: Section[]; messages: Messages }) {
+/** Dark footer: logo and tagline, quick links, contact with social links, legal links and the optional credit. */
+export function Footer({ locale }: { locale: string }) {
+  const { settings } = getContent(locale)
+  const messages = getMessages(locale)
+  const otherLocale = locales.find((code) => code !== locale)
   const social = Object.entries(settings.social_links ?? {}).filter(([, url]) => url)
   // One number only: WhatsApp is shown when there is no phone link.
   const all = contactMethods(settings, messages.sections)
   const methods = all.filter((m) => m.key !== 'whatsapp' || !all.some((x) => x.key === 'call'))
-  const pages = navItems(locale, sections, messages, { contact: true })
-  const heading = 'text-sm font-semibold tracking-widest text-accent-400 uppercase'
+  const links = quickLinks(locale)
+  const heading = 'text-base font-semibold text-accent-300'
   const link = 'text-white/75 transition-colors hover:text-white'
 
   return (
     <footer className="relative overflow-hidden bg-night text-white/80">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-32 -end-32 size-96 rounded-full bg-brand-600/25 blur-3xl" />
       <div className="relative mx-auto grid w-[92%] max-w-7xl gap-10 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-3">
         <div className="space-y-4">
-          <SiteLogo settings={settings} dark />
+          <SiteLogo name={settings.site_name} otherName={otherLocale ? getContent(otherLocale).settings.site_name : null} otherLang={otherLocale} dark />
           {settings.tagline && <p className="max-w-xs text-white/70">{settings.tagline}</p>}
         </div>
+
+        <nav aria-label={messages.footer.links} className="space-y-4">
+          <h2 className={heading}>{messages.footer.links}</h2>
+          <ul className="space-y-2">
+            {links.map((x) => (
+              <li key={x.href}>
+                {x.download ? (
+                  <a href={x.href} download className={link}>
+                    {x.label}
+                  </a>
+                ) : (
+                  <Link prefetch={false} href={x.href} className={link}>
+                    {x.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="space-y-4">
           <h2 className={heading}>{messages.footer.contact}</h2>
@@ -49,7 +70,7 @@ export function Footer({ locale, settings, sections, messages }: { locale: strin
                     target="_blank"
                     aria-label={SOCIAL[network] ?? network}
                     title={SOCIAL[network] ?? network}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white/85 transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-night"
+                    className="flex size-10 items-center justify-center rounded-button border border-white/20 text-white/85 transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-night"
                   >
                     <SocialIcon network={network} />
                   </a>
@@ -58,25 +79,6 @@ export function Footer({ locale, settings, sections, messages }: { locale: strin
             </ul>
           )}
         </div>
-
-        <nav aria-label={messages.footer.links} className="space-y-4">
-          <h2 className={heading}>{messages.footer.links}</h2>
-          <ul className="space-y-2">
-            <li>
-              <Link prefetch={false} href={localePath(locale)} className={link}>
-                {messages.nav.home}
-              </Link>
-            </li>
-            {pages.map((x) => (
-              <li key={x.key}>
-                <Link prefetch={false} href={x.href} className={link}>
-                  {x.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
       </div>
       <div className="relative border-t border-white/10 py-5">
         <div className="mx-auto flex w-[92%] max-w-7xl flex-col items-start justify-between gap-2 text-start text-sm text-white/65 sm:flex-row sm:items-center">

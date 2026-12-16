@@ -1,59 +1,82 @@
 import Link from 'next/link'
-import type { Section, Settings } from '../lib/content'
-import { defaultLocale, localePath, locales, type Messages } from '../lib/i18n'
-import { navItems } from '../lib/nav'
-
+import { contactMethods } from '../lib/contact'
+import { getContent } from '../lib/content'
+import { defaultLocale, getMessages, localePath, locales } from '../lib/i18n'
+import { admissionForm, menuGroups } from '../lib/nav'
+import { DesktopNav } from './DesktopNav'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MobileNav } from './MobileNav'
 import { SiteLogo } from './SiteLogo'
 
-/** Sticky glass header: logo, one link per section that has a page (contact has its own button). */
-export function Header({ locale, settings, sections, messages }: { locale: string; settings: Settings; sections: Section[]; messages: Messages }) {
-  const home = localePath(locale)
-  const links = navItems(locale, sections, messages)
-  const contact = localePath(locale, '/contact')
-  const hasContact = sections.some((s) => s.key === 'location')
-  const switcher = locales.length > 1 && <LanguageSwitcher current={locale} label={messages.language.label} locales={locales} unprefixed={defaultLocale} />
+/** Top bar (phone, email, language, admission form), then the sticky header: logo, school name and the menu. */
+export function Header({ locale }: { locale: string }) {
+  const { settings } = getContent(locale)
+  const messages = getMessages(locale)
+  const otherLocale = locales.find((code) => code !== locale)
+  const home = { label: messages.nav.home, href: localePath(locale) }
+  const groups = menuGroups(locale)
+  const form = admissionForm(locale)
+  const methods = contactMethods(settings, messages.sections).filter((m) => m.key !== 'whatsapp')
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-surface/80 backdrop-blur-lg">
-      <div className="relative mx-auto flex w-[92%] max-w-7xl items-center justify-between gap-4 py-3">
-        <Link prefetch={false} href={home} className="min-w-0 shrink">
-          <SiteLogo settings={settings} />
-        </Link>
-
-        <nav aria-label={messages.nav.label} className="hidden items-center gap-1 md:flex">
-          <Link prefetch={false} href={home} className="rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700">
-            {messages.nav.home}
-          </Link>
-          {links.map((l) => (
-            <Link prefetch={false} key={l.key} href={l.href} className="rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700">
-              {l.label}
-            </Link>
-          ))}
-          {switcher}
-          {hasContact && <Link prefetch={false} href={contact} className="ms-2 rounded-full bg-brand-600 px-5 py-2.5 text-[0.95rem] font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift">
-            {messages.nav.contact}
-          </Link>}
-        </nav>
-
-        <MobileNav label={messages.nav.label}>
-          <nav aria-label={messages.nav.label} className="flex flex-col gap-1">
-            <Link prefetch={false} href={home} className="rounded-md px-4 py-3 text-lg font-medium text-ink hover:bg-brand-50">
-              {messages.nav.home}
-            </Link>
-            {links.map((l) => (
-              <Link prefetch={false} key={l.key} href={l.href} className="rounded-md px-4 py-3 text-lg font-medium text-ink hover:bg-brand-50">
-                {l.label}
-              </Link>
+    <>
+      <div className="bg-night text-sm text-white">
+        <div className="mx-auto flex w-[92%] max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1.5">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {methods.map((m) => (
+              <li key={m.key}>
+                <a href={m.href} className="hover:underline">
+                  <span className="sr-only">{m.label}: </span>
+                  {m.text}
+                </a>
+              </li>
             ))}
-            {hasContact && <Link prefetch={false} href={contact} className="mt-2 rounded-full bg-brand-600 px-5 py-3 text-center text-lg font-semibold text-white">
-              {messages.nav.contact}
-            </Link>}
-            {switcher && <div className="mt-3 flex justify-center">{switcher}</div>}
-          </nav>
-        </MobileNav>
+          </ul>
+          <div className="flex items-center gap-4">
+            {form && (
+              <a href={form.href} download className="font-semibold text-accent-300 hover:underline">
+                {form.label}
+              </a>
+            )}
+            {otherLocale && <LanguageSwitcher current={locale} label={messages.language.label} locales={locales} unprefixed={defaultLocale} />}
+          </div>
+        </div>
       </div>
-    </header>
+
+      <header className="sticky top-0 z-40 border-b-4 border-accent-400 bg-surface shadow-soft">
+        <div className="relative">
+          <div className="mx-auto flex w-[92%] max-w-7xl items-center justify-between gap-4 py-2.5">
+            <Link prefetch={false} href={home.href} className="min-w-0">
+              <SiteLogo name={settings.site_name} otherName={otherLocale ? getContent(otherLocale).settings.site_name : null} otherLang={otherLocale} />
+            </Link>
+
+            <MobileNav label={messages.nav.menu}>
+              <nav aria-label={messages.nav.label} className="flex flex-col">
+                <Link prefetch={false} href={home.href} className="rounded-md px-3 py-3 font-semibold hover:bg-brand-50">
+                  {home.label}
+                </Link>
+                {groups.map((group) => (
+                  <details key={group.key} name="mobile-menu" className="border-t border-line">
+                    <summary className="cursor-pointer px-3 py-3 font-semibold">{group.label}</summary>
+                    <ul className="pb-2">
+                      {group.items.map((link) => (
+                        <li key={link.href}>
+                          <Link prefetch={false} href={link.href} className="block rounded-md px-6 py-2.5 hover:bg-brand-50">
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </nav>
+            </MobileNav>
+          </div>
+        </div>
+        <div className="hidden bg-brand-700 lg:block">
+          <DesktopNav label={messages.nav.label} home={home} groups={groups} />
+        </div>
+      </header>
+    </>
   )
 }

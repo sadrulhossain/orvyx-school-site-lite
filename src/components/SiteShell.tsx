@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { getContent } from '../lib/content'
-import { withBase } from '../lib/base'
+import { BRAND, withBase } from '../lib/base'
 import { getMessages } from '../lib/i18n'
 import { siteUrl } from '../lib/seo'
 import { Footer } from './Footer'
@@ -16,15 +16,14 @@ export function siteMetadata(locale: string): Metadata {
   return {
     title: { default: settings.seo.title, template: `%s | ${settings.site_name}` },
     description: settings.seo.description,
-    openGraph: settings.seo.og_image ? { images: [{ url: settings.seo.og_image }] } : undefined,
+    openGraph: { images: [{ url: withBase(BRAND.share) }] },
     metadataBase: new URL(siteUrl()),
-    icons: { icon: withBase('/icon.svg') },
+    icons: { icon: withBase(BRAND.favicon), apple: withBase(BRAND.touch) },
   }
 }
 
 /** The whole document of one locale. Each root layout (default locale, [locale]) renders this, since each needs its own <html lang>. */
 export function SiteShell({ locale, children }: { locale: string; children: ReactNode }) {
-  const { settings, sections } = getContent(locale)
   const messages = getMessages(locale)
 
   return (
@@ -33,11 +32,11 @@ export function SiteShell({ locale, children }: { locale: string; children: Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-10 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
           {messages.nav.skip}
         </a>
-        <Header locale={locale} settings={settings} sections={sections} messages={messages} />
+        <Header locale={locale} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer locale={locale} settings={settings} sections={sections} messages={messages} />
+        <Footer locale={locale} />
       </body>
     </html>
   )

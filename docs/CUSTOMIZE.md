@@ -13,12 +13,22 @@ readable message if the data is invalid (`pnpm validate`, or the docker build).
 | `academics.js`, `results.js`, `admission.js`, `downloads.js` | Levels and calendar; result summaries; admission information; PDF files |
 | `gallery.js` | Albums (6 to 24 photos each) and video link cards |
 
-Several of these are not shown yet: their pages arrive in phases S2 to S5.
+Several of these are not shown yet: their pages arrive in phases S3 to S5. Menu links to those pages give the 404 page until then.
 
-## Brand
-Colours, radii, shadows and the heading font are tokens in `src/styles/portal.css` (`--color-brand-*`, `--color-accent-*`,
-`--color-night`, `--font-display`). Change the `brand` and `accent` ramps and the whole site follows. The logo workflow
-(`content/brand/logo.png`) arrives in phase S2.
+## Logo
+The only logo file is `content/brand/logo.png`: square, 512 x 512 pixels, transparent background. To use a school's logo:
+1. Replace `content/brand/logo.png` with theirs, keeping the name. Put a wide logo in the middle of a square transparent
+   canvas, with empty space above and below; do not stretch or crop it.
+2. Run `docker compose run --rm --no-deps node sh -c 'node scripts/brand.js'` (`pnpm brand`).
+3. Commit the logo and the files in `public/brand/`: header logo, favicon, 180 px touch icon and the 1200 x 630 sharing image.
+
+The script draws the dummy logo only when `logo.png` is missing, so it never overwrites a school's file.
+
+## Colours and fonts
+Colours, radii and shadows are tokens in `src/styles/portal.css`. To re-colour a site, change the `brand` ramp and the
+`accent` ramp; keep the contrast readable (WCAG AA). The dummy logo has its own colours in `scripts/brand.js`.
+Fonts (Inter for Latin, Noto Sans Bengali for Bangla) are served from `public/fonts` with their licences; the stack is in
+`src/styles/base.css` and `portal.css`, the faces in `src/styles/fonts.css`. The site loads nothing from another host.
 
 ## Second language
 Every translatable field has a default key and a `_2nd` key (`title`, `title_2nd`). An empty `_2nd` falls back to the default text.

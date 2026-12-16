@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node scripts/images.js && next dev --hostname 0.0.0.0 --port ${SCHOOL_DEV_PORT:-28410}",
     "images": "node scripts/images.js",
+    "brand": "node scripts/brand.js",
     "validate": "node scripts/validate-data.js",
     "test:data": "node --test scripts/*.test.js",
     "build": "node scripts/validate-data.js && node scripts/images.js && next build",

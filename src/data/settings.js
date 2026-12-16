@@ -8,8 +8,8 @@ export default {
   site_name_2nd: 'Greenfield Model School',
   tagline: 'চরিত্র গঠনে শিক্ষা',
   tagline_2nd: 'Learning with character',
-  logo: null,
-  favicon: null,
+  // The one logo file; `pnpm brand` derives every other size from it (docs/CUSTOMIZE.md).
+  logo: 'content/brand/logo.png',
   established: 2005, // sample
   school_code: '000000', // sample
   // Office hours. The school week runs Sunday to Thursday.
@@ -37,7 +37,6 @@ export default {
     title_2nd: 'Greenfield Model School | Learning with character',
     description: 'গ্রিনফিল্ড মডেল স্কুলের নোটিশ, ভর্তি তথ্য, পাঠক্রম ও স্কুল জীবনের খবর। এটি একটি নমুনা ওয়েবসাইট।',
     description_2nd: 'Notices, admission information, academics and school life at Greenfield Model School. This is a sample website.',
-    og_image: 'og-default.jpg',
   },
   // Which contact methods the Contact page and footer show.
   contact: { call: true, whatsapp: true, email: true, hours: true, map: true },

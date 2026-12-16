@@ -18,7 +18,7 @@ export function MobileNav({ label, children }: { label: string; children: ReactN
   }, [open])
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -34,7 +34,7 @@ export function MobileNav({ label, children }: { label: string; children: ReactN
       <div
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-surface/95 px-4 py-4 shadow-lg backdrop-blur-lg"
+        className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line bg-surface/95 px-4 py-4 shadow-lg backdrop-blur-lg"
       >
         {children}
       </div>
