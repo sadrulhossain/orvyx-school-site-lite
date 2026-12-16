@@ -4,8 +4,8 @@
 export default {
   // The language served at the root. It is also the language of every `x` field: change both together.
   default_language: 'bn',
-  site_name: 'গ্রিনফিল্ড মডেল স্কুল', // sample
-  site_name_2nd: 'Greenfield Model School',
+  site_name: 'নমুনা বিদ্যালয়', // sample
+  site_name_2nd: 'Sample School',
   tagline: 'চরিত্র গঠনে শিক্ষা',
   tagline_2nd: 'Learning with character',
   // The one logo file; `pnpm brand` derives every other size from it (docs/CUSTOMIZE.md).
@@ -35,10 +35,10 @@ export default {
   // Embedded map on the contact page. Off by default: it loads the map provider's page (see docs/CUSTOMIZE.md).
   map_frame: { visible: false, url: null },
   seo: {
-    title: 'গ্রিনফিল্ড মডেল স্কুল | চরিত্র গঠনে শিক্ষা',
-    title_2nd: 'Greenfield Model School | Learning with character',
-    description: 'গ্রিনফিল্ড মডেল স্কুলের নোটিশ, ভর্তি তথ্য, পাঠক্রম ও স্কুল জীবনের খবর। এটি একটি নমুনা ওয়েবসাইট।',
-    description_2nd: 'Notices, admission information, academics and school life at Greenfield Model School. This is a sample website.',
+    title: 'নমুনা বিদ্যালয় | চরিত্র গঠনে শিক্ষা',
+    title_2nd: 'Sample School | Learning with character',
+    description: 'নমুনা বিদ্যালয়ের নোটিশ, ভর্তি তথ্য, পাঠক্রম ও স্কুল জীবনের খবর। এটি একটি নমুনা ওয়েবসাইট।',
+    description_2nd: 'Notices, admission information, academics and school life at Sample School. This is a sample website.',
   },
   // Which contact methods the Contact page and footer show.
   contact: { call: true, whatsapp: true, email: true, hours: true, map: true },

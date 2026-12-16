@@ -2,7 +2,7 @@
 const row = (key, order, heading, heading_2nd, text = null, text_2nd = null, image = null) => ({ key, visible: true, order, heading, heading_2nd, text, text_2nd, image })
 
 export default [
-  row('hero', 10, 'গ্রিনফিল্ড মডেল স্কুলে স্বাগতম', 'Welcome to Greenfield Model School', 'জ্ঞান, শৃঙ্খলা ও চরিত্র গঠনের পথে একসাথে।', 'Growing together in knowledge, discipline and character.', 'campus.jpg'),
+  row('hero', 10, 'নমুনা বিদ্যালয়ে স্বাগতম', 'Welcome to Sample School', 'জ্ঞান, শৃঙ্খলা ও চরিত্র গঠনের পথে একসাথে।', 'Growing together in knowledge, discipline and character.', 'campus.jpg'),
   row('quickActions', 20, 'দ্রুত লিংক', 'Quick links'),
   row('notices', 30, 'নোটিশ বোর্ড', 'Notice board'),
   row('messages', 40, 'নেতৃত্বের বাণী', 'Messages from leadership'),
