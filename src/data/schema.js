@@ -121,6 +121,8 @@ export const admissionSchema = z.strictObject({
 
 export const downloadsSchema = unique(z.strictObject({ id: slug, file: z.string().regex(/^\/downloads\/[\w.-]+\.pdf$/, 'a PDF under /downloads/'), size: text, date, ...tr('title') }), 'id', 'download id')
 
+export const imagesSchema = unique(z.strictObject({ file: imagePath, ...tr('alt') }), 'file', 'image file')
+
 /** File name (without .js) -> schema. Each file default-exports its value. */
 export const schemas = {
   settings: settingsSchema,
@@ -139,6 +141,7 @@ export const schemas = {
   alumni: alumniSchema,
   admission: admissionSchema,
   downloads: downloadsSchema,
+  images: imagesSchema,
 }
 
 /** Every `pdf` and `routine` must name a row of downloads.js. Returns the problems as `notices.<n>.pdf: ...`. */

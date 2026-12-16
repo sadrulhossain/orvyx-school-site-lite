@@ -12,6 +12,7 @@
     "brand": "node scripts/brand.js",
     "downloads": "node scripts/make-downloads.js",
     "check-notices": "node scripts/check-notices.js",
+    "avatars": "node scripts/avatars.js",
     "validate": "node scripts/validate-data.js",
     "test:data": "node --test scripts/*.test.js",
     "build": "node scripts/validate-data.js && node scripts/images.js && next build",

@@ -11,7 +11,7 @@ test('the pipeline writes WebP widths (no AVIF) and a manifest that points at re
   assert.equal(run.status, 0, run.stderr)
 
   const manifest = JSON.parse(readFileSync(path('../src/generated/images.json'), 'utf8'))
-  assert.ok(manifest['placeholder-1.jpg'], 'placeholder-1.jpg is in the manifest')
+  assert.ok(manifest['campus.jpg'], 'campus.jpg is in the manifest')
 
   for (const [name, entry] of Object.entries(manifest)) {
     assert.ok(entry.width > 0 && entry.height > 0, `${name} has a size`)

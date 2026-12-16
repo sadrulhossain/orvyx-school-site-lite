@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { getContent } from '../../lib/content'
 import { formatNumber } from '../../lib/format'
 import { getMessages, localePath } from '../../lib/i18n'
-import { card, Silhouette } from '../sections/shared'
+import { card, Avatar } from '../sections/shared'
 import { Block, PageFrame } from './shared'
 
 export function AboutPage({ locale }: { locale: string }) {
@@ -64,7 +64,7 @@ export function GoverningBodyPage({ locale }: { locale: string }) {
       <ul className="grid gap-4 sm:grid-cols-2">
         {members.map((p) => (
           <li key={p.slug} className={`${card} flex gap-4 p-4`}>
-            <Silhouette />
+            <Avatar person={p} locale={locale} />
             <div>
               <h2 className="text-lg font-bold">{p.name}</h2>
               <p className="font-semibold text-brand-600">{messages.roles[p.role]}</p>

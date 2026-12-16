@@ -93,7 +93,8 @@
     "topGrade": "Top grade",
     "activities": "Activities",
     "videos": "Videos",
-    "photos": "photos"
+    "photos": "photos",
+    "portrait": "Illustration"
   },
   "notFound": {
     "title": "Page not found",

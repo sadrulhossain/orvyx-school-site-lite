@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase S6: CC0 placeholder photos with alt text and credits, silhouette avatars, replace-before-delivery list; a fourth sample club.
 - Phase S5: notices, news, clubs, achievements, results, gallery albums, alumni and contact pages; stale New flag check.
 - Phase S4: about, people, academic and admission pages in both languages, and sample PDF downloads.
 - Phase S3: home page with slider, notices, leadership messages, news, clubs, achievements, gallery, alumni and location.

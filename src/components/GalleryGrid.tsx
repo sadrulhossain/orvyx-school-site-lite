@@ -25,7 +25,7 @@ export function GalleryGrid({ items, labels, columns = 3 }: { items: GalleryItem
             <figure className="group overflow-hidden rounded-lg border border-line bg-surface shadow-soft">
               {g.image && (
                 <button type="button" onClick={() => open(g)} aria-label={`${labels.open}: ${g.title ?? g.caption ?? ''}`.replace(/: $/, '')} aria-haspopup="dialog" className="block w-full cursor-zoom-in overflow-hidden">
-                  <Img image={g.image} alt={g.title ?? g.caption ?? ''} className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <Img image={g.image} className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" />
                 </button>
               )}
               {g.caption && <figcaption className="px-3 py-2 text-sm text-ink-muted">{g.caption}</figcaption>}
@@ -45,7 +45,7 @@ export function GalleryGrid({ items, labels, columns = 3 }: { items: GalleryItem
       >
         {active?.image && (
           <figure className="space-y-2">
-            <Img image={active.image} alt={active.title ?? active.caption ?? ''} sizes="90vw" className="max-h-[70vh] w-full rounded-md object-contain" />
+            <Img image={active.image} sizes="90vw" className="max-h-[70vh] w-full rounded-md object-contain" />
             {active.caption && <figcaption className="text-ink-muted">{active.caption}</figcaption>}
           </figure>
         )}
